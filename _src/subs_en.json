@@ -1,0 +1,107 @@
+[
+ {
+  "a": 0,
+  "b": 3749,
+  "t": "Planar routing treats the shortest path as energy-optimal."
+ },
+ {
+  "a": 3799,
+  "b": 8208,
+  "t": "This study tests that assumption in three-dimensional urban airspace."
+ },
+ {
+  "a": 9000,
+  "b": 14729,
+  "t": "Sortie energy is formulated with BEMT aerodynamics and explicit building clearance,"
+ },
+ {
+  "a": 14779,
+  "b": 17628,
+  "t": "so every climb and every detour is priced."
+ },
+ {
+  "a": 18000,
+  "b": 22810,
+  "t": "Branch-and-price certifies each plan with an anytime lower bound;"
+ },
+ {
+  "a": 22860,
+  "b": 25104,
+  "t": "the certified gap never widens."
+ },
+ {
+  "a": 25600,
+  "b": 28395,
+  "t": "Across all nine benchmark cells,"
+ },
+ {
+  "a": 28445,
+  "b": 33073,
+  "t": "the certified gap tightens from 8.72 to 6.73 percent,"
+ },
+ {
+  "a": 33123,
+  "b": 35032,
+  "t": "with zero degradations."
+ },
+ {
+  "a": 35600,
+  "b": 42064,
+  "t": "On Marina Bay, the planar estimate is 44.6 kilojoules. Under 3D replay,"
+ },
+ {
+  "a": 42114,
+  "b": 47072,
+  "t": "the same sortie executes at 356.5 — eight times higher."
+ },
+ {
+  "a": 47600,
+  "b": 53119,
+  "t": "Hover energy is set by dwell time; the correction comes from flight energy,"
+ },
+ {
+  "a": 53169,
+  "b": 54788,
+  "t": "mainly overtop climbs."
+ },
+ {
+  "a": 54838,
+  "b": 59227,
+  "t": "Re-sequencing the same customers cuts energy by 24.4 percent."
+ },
+ {
+  "a": 59600,
+  "b": 63394,
+  "t": "The dedicated demo replays the certified SG60 plan;"
+ },
+ {
+  "a": 63444,
+  "b": 68229,
+  "t": "every route stays below the 360-kilojoule usable-battery ceiling."
+ },
+ {
+  "a": 68600,
+  "b": 72902,
+  "t": "Payload and vertical offset are monotone penalties: at full weight,"
+ },
+ {
+  "a": 72952,
+  "b": 78231,
+  "t": "mean arc energy rises from 15 kilojoules at ten metres to 44 at one hundred twenty."
+ },
+ {
+  "a": 78600,
+  "b": 80835,
+  "t": "Planar planning is not conservative;"
+ },
+ {
+  "a": 80885,
+  "b": 84113,
+  "t": "certified 3D planning is the airworthiness baseline."
+ },
+ {
+  "a": 84163,
+  "b": 87229,
+  "t": "The question is how deeply a city hides its height."
+ }
+]

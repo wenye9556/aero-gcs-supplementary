@@ -1,0 +1,83 @@
+1
+00:00:00,800 --> 00:00:05,154
+In planar routing, the shortest path is treated as energy-optimal.
+
+2
+00:00:05,204 --> 00:00:07,909
+For one twelve-stop sortie in Marina Bay,
+
+3
+00:00:07,959 --> 00:00:10,432
+the planar estimate is 44.6 kilojoules.
+
+4
+00:00:10,800 --> 00:00:14,829
+This fails in three dimensions. Under BEMT-based 3D physics,
+
+5
+00:00:14,879 --> 00:00:19,377
+obstacle clearance turns horizontal shortcuts into vertical climbs;
+
+6
+00:00:19,427 --> 00:00:24,430
+executed energy rises to 356.5 kilojoules — eight times the planar estimate.
+
+7
+00:00:24,800 --> 00:00:28,281
+The discrepancy is systemic. Across nine instances,
+
+8
+00:00:28,331 --> 00:00:32,837
+planar models underestimate fleet energy by an order of magnitude;
+
+9
+00:00:32,887 --> 00:00:37,429
+one third of planar sorties violate the 360-kilojoule battery limit.
+
+10
+00:00:37,800 --> 00:00:41,988
+The mechanism is not hover. Hover energy is essentially invariant;
+
+11
+00:00:42,038 --> 00:00:44,069
+the difference is flight energy.
+
+12
+00:00:44,119 --> 00:00:48,144
+Planar routing amplifies the obstacle-avoidance flight around it.
+
+13
+00:00:49,800 --> 00:00:56,617
+Re-sequencing the same customer set under 3D physics cuts executed energy by 24.4 percent,
+
+14
+00:00:56,667 --> 00:01:00,480
+by discharging payload before high-altitude climbs.
+
+15
+00:01:01,800 --> 00:01:05,620
+The magnitude is morphology-dependent. Shenzhen's tall,
+
+16
+00:01:05,670 --> 00:01:08,726
+sparse skyline shows the largest correction;
+
+17
+00:01:08,776 --> 00:01:12,666
+Shanghai's explicit vertical layout the smallest; dense,
+
+18
+00:01:12,716 --> 00:01:16,872
+low-rise Singapore remains hover-dominated yet still benefits.
+
+19
+00:01:18,800 --> 00:01:22,496
+Each plan carries a certified lower bound. Across nine cells,
+
+20
+00:01:22,546 --> 00:01:26,302
+the gap tightens by two percentage points with no degradation.
+
+21
+00:01:26,352 --> 00:01:30,432
+The question is not 2D or 3D, but how deeply a city hides its height.
