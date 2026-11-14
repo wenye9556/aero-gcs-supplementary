@@ -18,6 +18,7 @@ A Certified Branch-and-Price Method"* (Aero-GCS).
 ## How to view
 
 - **Online:** open the GitHub Pages URL above — everything runs in the browser, no install.
+- **Repository size note:** ~260 MB (the two narrated videos are kept in-repo so a plain clone is fully offline; historical video takes are archived internally and not distributed).
 - **Offline:** clone or download this repository and open `index.html` in any modern browser
   (all pages are self-contained; only the videos reference `video/*.mp4` by relative path).
 

@@ -4,7 +4,9 @@ import json
 import re
 from pathlib import Path
 
-SRC = Path(r"E:\NEW_uav\_archive\supplementary_video_v8")
+# v8 archived SRT folder (not distributed in this repository;
+# place the archived files here if you need to rebuild subtitles)
+SRC = Path(__file__).resolve().parent / "v8_subs_archive"
 OUT = Path(__file__).resolve().parent
 
 
