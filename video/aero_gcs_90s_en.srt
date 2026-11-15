@@ -32,7 +32,7 @@ planar models underestimate fleet energy by an order of magnitude;
 
 9
 00:00:32,887 --> 00:00:37,429
-one third of planar sorties violate the 360-kilojoule battery limit.
+35% of planar sorties violate the 360-kilojoule battery limit.
 
 10
 00:00:37,800 --> 00:00:41,988
