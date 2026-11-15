@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Extract authoritative Aero-GCS route/city data for the nine interactive viewers.
 
-Inputs (read-only):
-  results/gis_data/{city}_{n}nodes.json
-  results/logs/p4_routes/{ab}_{n}_routes.json
-  results/logs/ablation4_post.json
+Inputs (read-only, provided by the calling workspace via environment variables;
+this public copy carries no hardcoded paths):
+  AERO_CITY_DIR   directory of per-city GIS JSON files ({city}_{n}nodes.json)
+  AERO_ROUTE_DIR  directory of route-plan JSON files ({ab}_{n}_routes.json)
+  AERO_ABLATION   path of the ablation certificate JSON (M4 post-LNS)
 
 Outputs:
   _src/viewer_data/{cell}.json   one compact payload per benchmark cell
@@ -20,9 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import 模型 as M  # noqa: E402
 
-CITY_DIR = ROOT / "results" / "gis_data"
-ROUTE_DIR = ROOT / "results" / "logs" / "p4_routes"
-ABL_PATH = ROOT / "results" / "logs" / "ablation4_post.json"
+import os
+CITY_DIR = Path(os.environ.get("AERO_CITY_DIR", "."))
+ROUTE_DIR = Path(os.environ.get("AERO_ROUTE_DIR", "."))
+ABL_PATH = Path(os.environ.get("AERO_ABLATION", "ablation4_post.json"))
 OUT_DIR = Path(__file__).resolve().parent / "viewer_data"
 
 CITIES = {
