@@ -1,17 +1,39 @@
 # -*- coding: utf-8 -*-
-"""Build the data payload for the 90 s Aero-GCS video (all acts)."""
+"""Build the data payload for the 90 s Aero-GCS video (all acts).
+
+Updated for the current ``aero_gcs`` project layout and online oracle:
+  * instances live in ``data/instances`` and logs in ``results/logs`` of the
+    authoritative project (overridable with AERO_PROJECT_DIR / AERO_CITY_DIR /
+    AERO_LOG_DIR / AERO_ABLATION; no machine-specific paths are hardcoded);
+  * L2 / L3 polylines are taken from the current ``p6_matched_sg_60.json``
+    (which already stores the explicit ``polyline_3d`` produced by the online
+    visibility/height-layer planner); the legacy fallback uses the physics
+    tangent oracle only if a polyline is absent;
+  * ``p6_eta.json`` is no longer emitted by the pipeline.  If it is absent the
+    city excess-ratio means (eta = payload-weighted climb work / ascending
+    ideal, manuscript Eq. eta) are recomputed from the p6_matched logs;
+  * all other channels (fleet 2D-vs-3D, four-channel decomposition, M1/M4
+    certificate bands) are read from the same current log files.
+"""
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-import 模型 as M  # noqa: E402
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PROJECT_DIR = REPO_ROOT.parent / "project_2_uav_continuous_height"
+PROJECT_DIR = Path(os.environ.get("AERO_PROJECT_DIR", DEFAULT_PROJECT_DIR))
+SRC_DIR = PROJECT_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from aero_gcs.online import OnlineArcOracle, buildings_from_data  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-GIS_DIR = ROOT / "results" / "gis_data"
-LOG_DIR = ROOT / "results" / "logs"
+GIS_DIR = Path(os.environ.get("AERO_CITY_DIR", PROJECT_DIR / "data" / "instances"))
+LOG_DIR = Path(os.environ.get("AERO_LOG_DIR", PROJECT_DIR / "results" / "logs"))
+ABL_PATH = Path(os.environ.get("AERO_ABLATION", LOG_DIR / "ablation4_post.json"))
 OUT = HERE / "video_data_90.json"
 
 CITIES = {
@@ -29,6 +51,7 @@ def load(p):
 
 
 def leg_geometry(oracle, p1, p2, branch):
+    """Fallback 3D geometry for a leg lacking an explicit oracle polyline."""
     if branch == "bypass":
         d, path = oracle.compute_bypass_tangent(p1, p2, return_path=True)
         if path and math.isfinite(d):
@@ -58,11 +81,21 @@ def interp_z(pts, z0, z1):
 
 
 def route_payload(oracle, route, pos, energy_kj):
+    """Convert one replay/route dict into the compact video-route payload.
+
+    ``oracle`` is the current OnlineArcOracle; its inner physics oracle is only
+    used if a leg arrives without ``polyline_3d``.
+    """
+    phys = getattr(oracle, "oracle", oracle)
     points, s = [], 0.0
     for leg_idx, leg in enumerate(route["legs"]):
         u, v = int(leg["u"]), int(leg["v"])
-        branch = str(leg["branch"])
-        pts = leg_geometry(oracle, pos[u], pos[v], branch)
+        branch = str(leg["branch"]).replace("legacy_fallback_", "")
+        poly = leg.get("polyline_3d") or []
+        if poly:
+            pts = [(float(p[0]), float(p[1]), float(p[2])) for p in poly]
+        else:
+            pts = leg_geometry(phys, pos[u], pos[v], branch)
         for k, (x, y, z) in enumerate(pts):
             if k:
                 s += math.hypot(pts[k][0] - pts[k - 1][0],
@@ -91,6 +124,7 @@ def svg_geometry(polys, route_pts=None, W=320, H=232, pad=14):
     s = min((W - 2 * pad) / max(1e-6, x1 - x0), (H - 2 * pad) / max(1e-6, y1 - y0))
     ox = (W - (x1 - x0) * s) / 2 - x0 * s
     oy = (H - (y1 - y0) * s) / 2 - y0 * s
+
     def tf(x, y):
         return (x * s + ox, H - (y * s + oy))
     parts = []
@@ -107,19 +141,52 @@ def svg_geometry(polys, route_pts=None, W=320, H=232, pad=14):
     return path, rpath
 
 
+def derive_city_eta(ab, city_id):
+    """City mean excess ratio eta (2D and 3D) from p6_matched logs.
+
+    eta = payload-weighted climb work / ascending ideal climb work
+    (manuscript Eq. eta), averaged over the three scales of the city.
+    """
+    e2, e3 = [], []
+    for n in SCALES:
+        mf = LOG_DIR / f"p6_matched_{ab}_{n}.json"
+        gf = GIS_DIR / f"{city_id}_{n}nodes.json"
+        if not (mf.exists() and gf.exists()):
+            continue
+        d = load(mf)
+        data = load(gf)
+        cust = data["customers"]
+        z = [float(c["pos"][2]) for c in cust]
+        q = [float(c.get("demand_kg", 0.0)) for c in cust]
+        seq = d["L3"]["route"]["sequence"]
+        ideal = sum(q[i] * max(0.0, z[i] - z[0]) for i in seq if i != 0)
+        if ideal > 0:
+            e2.append(100.0 * float(d["L2"]["wclimb_kg_m"]) / ideal)
+            e3.append(100.0 * float(d["L3"]["wclimb_kg_m"]) / ideal)
+    return {
+        "eta2d_mean": sum(e2) / len(e2) if e2 else 0.0,
+        "eta3d_mean": sum(e3) / len(e3) if e3 else 0.0,
+    }
+
+
 def main():
-    abl = load(LOG_DIR / "ablation4_post.json")
+    abl = load(ABL_PATH)
     p4 = load(LOG_DIR / "p4_energy_decomposition.json")
     p5 = load(LOG_DIR / "p5_lambda2_channels.json")
-    eta = load(LOG_DIR / "p6_eta.json")
+    eta_path = LOG_DIR / "p6_eta.json"
+    if eta_path.exists():
+        eta = load(eta_path)
+    else:
+        eta = {"city_eta": {ab: derive_city_eta(ab, CITIES[ab][0])
+                            for ab in CITIES}}
     matched = load(LOG_DIR / "p6_matched_summary.json")
     match_sg = load(LOG_DIR / "p6_matched_sg_60.json")
 
     # single-sortie matched pair
     gis_sg = load(GIS_DIR / "singapore_marinabay_60nodes.json")
     pos = [tuple(float(v) for v in c["pos"]) for c in gis_sg["customers"]]
-    blds = list(gis_sg.get("buildings", [])) + list(gis_sg.get("skybridges", []))
-    oracle = M.TangentOracle3D(blds, h_safe=5.0, safety_margin_2d=1.0)
+    oracle = OnlineArcOracle(gis_sg["customers"], buildings_from_data(gis_sg),
+                             use_optimal_speed=True)
     L2 = route_payload(oracle, match_sg["L2"]["route"], pos, match_sg["L2"]["total_kJ"])
     L3 = route_payload(oracle, match_sg["L3"]["route"], pos, match_sg["L3"]["total_kJ"])
 
@@ -151,6 +218,7 @@ def main():
         d3 = p4[cell]
         h2, f2 = float(d2["hover_kJ"]), float(d2["flight_kJ"])
         h3, f3 = float(d3["hover_kJ"]), float(d3["flight_kJ"])
+
         def shares(h, f, direct, overtop, bypass):
             total = h + f
             return {

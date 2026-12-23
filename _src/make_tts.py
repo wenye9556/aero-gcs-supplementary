@@ -186,6 +186,8 @@ def make(lang):
             t = end + 0.05
     (HERE / f"subs_{lang}.json").write_text(
         json.dumps(subs, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / f"subs_v8_{lang}.json").write_text(
+        json.dumps(subs, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[{lang}] wrote {out_mp3}, {srt} and subs_{lang}.json")
 
 

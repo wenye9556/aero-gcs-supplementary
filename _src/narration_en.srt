@@ -1,83 +1,91 @@
 1
-00:00:00,000 --> 00:00:03,749
+00:00:00,000 --> 00:00:03,708
 Planar routing treats the shortest path as energy-optimal.
 
 2
-00:00:03,799 --> 00:00:08,208
-This study tests that assumption in three-dimensional urban airspace.
+00:00:03,758 --> 00:00:07,992
+Aero-GCS tests that assumption in three-dimensional urban airspace.
 
 3
-00:00:09,000 --> 00:00:14,729
-Sortie energy is formulated with BEMT aerodynamics and explicit building clearance,
+00:00:09,000 --> 00:00:13,307
+Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics,
 
 4
-00:00:14,779 --> 00:00:17,628
-so every climb and every detour is priced.
+00:00:13,357 --> 00:00:16,196
+continuous-height profiles, and explicit building clearance,
 
 5
-00:00:18,000 --> 00:00:22,810
-Branch-and-price certifies each plan with an anytime lower bound;
+00:00:16,246 --> 00:00:17,850
+so every climb and detour is priced.
 
 6
-00:00:22,860 --> 00:00:25,104
-the certified gap never widens.
+00:00:18,000 --> 00:00:21,177
+Branch-and-price certifies each plan with an anytime lower bound;
 
 7
-00:00:25,600 --> 00:00:28,395
-Across all nine benchmark cells,
+00:00:21,227 --> 00:00:25,234
+a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
 
 8
-00:00:28,445 --> 00:00:33,073
-the certified gap tightens from 8.72 to 6.73 percent,
+00:00:25,600 --> 00:00:29,406
+Across nine benchmark cells and three random seeds,
 
 9
-00:00:33,123 --> 00:00:35,032
-with zero degradations.
+00:00:29,456 --> 00:00:33,562
+the mean certified gap falls from 7.78 to 6.28 percent,
 
 10
-00:00:35,600 --> 00:00:42,064
-On Marina Bay, the planar estimate is 44.6 kilojoules. Under 3D replay,
+00:00:33,612 --> 00:00:35,228
+with zero degradations.
 
 11
-00:00:42,114 --> 00:00:47,072
-the same sortie executes at 356.5 — eight times higher.
+00:00:35,600 --> 00:00:42,353
+On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay,
 
 12
-00:00:47,600 --> 00:00:53,119
-Hover energy is set by dwell time; the correction comes from flight energy,
+00:00:42,403 --> 00:00:47,230
+the same sortie executes at 265.5, 1.7 times higher.
 
 13
-00:00:53,169 --> 00:00:54,788
-mainly overtop climbs.
+00:00:47,600 --> 00:00:51,004
+Hover is unchanged; the gap is in flight energy.
 
 14
-00:00:54,838 --> 00:00:59,227
-Re-sequencing the same customers cuts energy by 24.4 percent.
+00:00:51,054 --> 00:00:57,082
+Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent,
 
 15
-00:00:59,600 --> 00:01:03,394
-The dedicated demo replays the certified SG60 plan;
+00:00:57,132 --> 00:00:59,231
+from 265.5 to 209.8 kilojoules.
 
 16
-00:01:03,444 --> 00:01:08,229
-every route stays below the 360-kilojoule usable-battery ceiling.
+00:00:59,600 --> 00:01:01,200
+Across all nine instances,
 
 17
-00:01:08,600 --> 00:01:12,902
-Payload and vertical offset are monotone penalties: at full weight,
+00:01:01,250 --> 00:01:04,362
+planar plans underestimate mission energy by 1.53 to 2.17 times;
 
 18
-00:01:12,952 --> 00:01:18,231
-mean arc energy rises from 15 kilojoules at ten metres to 44 at one hundred twenty.
+00:01:04,412 --> 00:01:06,649
+18.1 percent breach the 360-kilojoule ceiling,
 
 19
-00:01:18,600 --> 00:01:20,835
-Planar planning is not conservative;
+00:01:06,699 --> 00:01:08,450
+while certified plans save 21 to 37.7 percent.
 
 20
-00:01:20,885 --> 00:01:24,113
-certified 3D planning is the airworthiness baseline.
+00:01:08,600 --> 00:01:12,560
+Payload and vertical offset are monotone penalties: at full weight,
 
 21
-00:01:24,163 --> 00:01:27,229
-The question is how deeply a city hides its height.
+00:01:12,610 --> 00:01:18,234
+mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres.
+
+22
+00:01:18,600 --> 00:01:23,831
+Every plan ships with a valid lower bound. The question is not 2D or 3D,
+
+23
+00:01:23,881 --> 00:01:26,664
+but how deeply a city hides its height.

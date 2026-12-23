@@ -1,0 +1,18 @@
+[0-9]
+Planar routing treats the shortest path as energy-optimal. Aero-GCS tests that assumption in three-dimensional urban airspace.
+[9-18]
+Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics, continuous-height profiles, and explicit building clearance, so every climb and detour is priced.
+[18-26]
+Branch-and-price certifies each plan with an anytime lower bound; a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
+[26-36]
+Across nine benchmark cells and three random seeds, the mean certified gap falls from 7.78 to 6.28 percent, with zero degradations.
+[36-48]
+On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay, the same sortie executes at 265.5, 1.7 times higher.
+[48-60]
+Hover is unchanged; the gap is in flight energy. Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent, from 265.5 to 209.8 kilojoules.
+[60-69]
+Across all nine instances, planar plans underestimate mission energy by 1.53 to 2.17 times; 18.1 percent breach the 360-kilojoule ceiling, while certified plans save 21 to 37.7 percent.
+[69-79]
+Payload and vertical offset are monotone penalties: at full weight, mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres.
+[79-88]
+Every plan ships with a valid lower bound. The question is not 2D or 3D, but how deeply a city hides its height.

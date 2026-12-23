@@ -1,0 +1,4 @@
+_src/node_modules/
+_src/tts/*.wav
+__pycache__/
+*.pyc

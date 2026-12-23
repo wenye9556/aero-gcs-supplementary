@@ -1,7 +1,7 @@
 # Aero-GCS — Interactive Supplementary Material
 
-Supplementary material for the paper *"Energy-Optimal Multi-UAV Routing in 3D Urban Airspace:
-A Certified Branch-and-Price Method"* (Aero-GCS).
+Supplementary material for the paper *"Certified Energy Routing of Urban Drone Delivery Fleets in
+Three-Dimensional Airspace: A Branch-and-Price Framework with an Online Trajectory Oracle"* (Aero-GCS).
 
 **Live viewer:** <https://wenye9556.github.io/aero-gcs-supplementary/>
 
@@ -10,8 +10,10 @@ A Certified Branch-and-Price Method"* (Aero-GCS).
 | Path | Description |
 |---|---|
 | `index.html` | Landing page: nine certified dispatches (Singapore / Shenzhen / Shanghai at N = 60/90/120) with certified-gap summaries, plus links to every visualization and both videos |
-| `viz/*.html` | Interactive 3D flight-plan visualizations (Plotly, self-contained, work offline) for all nine benchmark instances and a guided SG60 demo |
-| `video/aero_gcs_90s_{en,zh}.mp4` | 90-second narrated walkthrough of the framework and results (English / Mandarin, with SRT subtitles) |
+| `S1_instances/` | Supplementary file S1: the nine benchmark instance files (three cities x 60/90/120 nodes) |
+| `S2_certified_dispatch.json` | Supplementary file S2: certified dispatch solutions (route sequences, loads, route energies, LB/UB/gap) for all nine instances |
+| `viz/*.html` | Supplementary file S3: interactive 3D flight-plan visualizations (Plotly, self-contained, work offline) for all nine benchmark instances and a guided SG60 demo |
+| `video/aero_gcs_90s_{en,zh}.mp4` | Supplementary file S4: 90-second narrated walkthrough of the framework and results (English / Mandarin, with SRT subtitles) |
 | `assets/plotly.min.js` | Bundled Plotly library (all pages run fully offline) |
 | `_src/` | Build scripts, narration transcripts/subtitles, TTS audio (mp3), viewer data, and the video scene source (`_src/v8/scene.html`) |
 
@@ -28,7 +30,8 @@ A Certified Branch-and-Price Method"* (Aero-GCS).
   (342 / 138 / 206 buildings for Singapore Marina Bay / Shenzhen Futian / Shanghai Lujiazui).
   Building data © OpenStreetMap contributors, licensed under the Open Database License (ODbL).
 - Flight plans are the certified Aero-GCS dispatch solutions reported in the paper
-  (certified optimality gaps, mean 6.73%); battery ceiling 360 kJ.
+  (certified optimality gaps: mean 6.39% on the seed-42 campaign, 6.28% over the three-seed
+  campaign; battery ceiling 360 kJ; maximum route 353.4 kJ).
 - No synthetic geometry and no manual route edits: every shown trajectory is the executed
   branch (direct / overtop / bypass) returned by the obstacle-clearance oracle.
 

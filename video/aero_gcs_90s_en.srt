@@ -1,83 +1,91 @@
 1
-00:00:00,800 --> 00:00:05,154
-In planar routing, the shortest path is treated as energy-optimal.
+00:00:00,000 --> 00:00:03,708
+Planar routing treats the shortest path as energy-optimal.
 
 2
-00:00:05,204 --> 00:00:07,909
-For one twelve-stop sortie in Marina Bay,
+00:00:03,758 --> 00:00:07,992
+Aero-GCS tests that assumption in three-dimensional urban airspace.
 
 3
-00:00:07,959 --> 00:00:10,432
-the planar estimate is 44.6 kilojoules.
+00:00:09,000 --> 00:00:13,307
+Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics,
 
 4
-00:00:10,800 --> 00:00:14,829
-This fails in three dimensions. Under BEMT-based 3D physics,
+00:00:13,357 --> 00:00:16,196
+continuous-height profiles, and explicit building clearance,
 
 5
-00:00:14,879 --> 00:00:19,377
-obstacle clearance turns horizontal shortcuts into vertical climbs;
+00:00:16,246 --> 00:00:17,850
+so every climb and detour is priced.
 
 6
-00:00:19,427 --> 00:00:24,430
-executed energy rises to 356.5 kilojoules — eight times the planar estimate.
+00:00:18,000 --> 00:00:21,177
+Branch-and-price certifies each plan with an anytime lower bound;
 
 7
-00:00:24,800 --> 00:00:28,281
-The discrepancy is systemic. Across nine instances,
+00:00:21,227 --> 00:00:25,234
+a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
 
 8
-00:00:28,331 --> 00:00:32,837
-planar models underestimate fleet energy by an order of magnitude;
+00:00:25,600 --> 00:00:29,406
+Across nine benchmark cells and three random seeds,
 
 9
-00:00:32,887 --> 00:00:37,429
-35% of planar sorties violate the 360-kilojoule battery limit.
+00:00:29,456 --> 00:00:33,562
+the mean certified gap falls from 7.78 to 6.28 percent,
 
 10
-00:00:37,800 --> 00:00:41,988
-The mechanism is not hover. Hover energy is essentially invariant;
+00:00:33,612 --> 00:00:35,228
+with zero degradations.
 
 11
-00:00:42,038 --> 00:00:44,069
-the difference is flight energy.
+00:00:35,600 --> 00:00:42,353
+On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay,
 
 12
-00:00:44,119 --> 00:00:48,144
-Planar routing amplifies the obstacle-avoidance flight around it.
+00:00:42,403 --> 00:00:47,230
+the same sortie executes at 265.5, 1.7 times higher.
 
 13
-00:00:49,800 --> 00:00:56,617
-Re-sequencing the same customer set under 3D physics cuts executed energy by 24.4 percent,
+00:00:47,600 --> 00:00:51,004
+Hover is unchanged; the gap is in flight energy.
 
 14
-00:00:56,667 --> 00:01:00,480
-by discharging payload before high-altitude climbs.
+00:00:51,054 --> 00:00:57,082
+Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent,
 
 15
-00:01:01,800 --> 00:01:05,620
-The magnitude is morphology-dependent. Shenzhen's tall,
+00:00:57,132 --> 00:00:59,231
+from 265.5 to 209.8 kilojoules.
 
 16
-00:01:05,670 --> 00:01:08,726
-sparse skyline shows the largest correction;
+00:00:59,600 --> 00:01:01,200
+Across all nine instances,
 
 17
-00:01:08,776 --> 00:01:12,666
-Shanghai's explicit vertical layout the smallest; dense,
+00:01:01,250 --> 00:01:04,362
+planar plans underestimate mission energy by 1.53 to 2.17 times;
 
 18
-00:01:12,716 --> 00:01:16,872
-low-rise Singapore remains hover-dominated yet still benefits.
+00:01:04,412 --> 00:01:06,649
+18.1 percent breach the 360-kilojoule ceiling,
 
 19
-00:01:18,800 --> 00:01:22,496
-Each plan carries a certified lower bound. Across nine cells,
+00:01:06,699 --> 00:01:08,450
+while certified plans save 21 to 37.7 percent.
 
 20
-00:01:22,546 --> 00:01:26,302
-the gap tightens by two percentage points with no degradation.
+00:01:08,600 --> 00:01:12,560
+Payload and vertical offset are monotone penalties: at full weight,
 
 21
-00:01:26,352 --> 00:01:30,432
-The question is not 2D or 3D, but how deeply a city hides its height.
+00:01:12,610 --> 00:01:18,234
+mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres.
+
+22
+00:01:18,600 --> 00:01:23,831
+Every plan ships with a valid lower bound. The question is not 2D or 3D,
+
+23
+00:01:23,881 --> 00:01:26,664
+but how deeply a city hides its height.

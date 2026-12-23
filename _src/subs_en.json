@@ -1,107 +1,117 @@
 [
  {
   "a": 0,
-  "b": 3749,
+  "b": 3708,
   "t": "Planar routing treats the shortest path as energy-optimal."
  },
  {
-  "a": 3799,
-  "b": 8208,
-  "t": "This study tests that assumption in three-dimensional urban airspace."
+  "a": 3758,
+  "b": 7992,
+  "t": "Aero-GCS tests that assumption in three-dimensional urban airspace."
  },
  {
   "a": 9000,
-  "b": 14729,
-  "t": "Sortie energy is formulated with BEMT aerodynamics and explicit building clearance,"
+  "b": 13307,
+  "t": "Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics,"
  },
  {
-  "a": 14779,
-  "b": 17628,
-  "t": "so every climb and every detour is priced."
+  "a": 13357,
+  "b": 16196,
+  "t": "continuous-height profiles, and explicit building clearance,"
+ },
+ {
+  "a": 16246,
+  "b": 17850,
+  "t": "so every climb and detour is priced."
  },
  {
   "a": 18000,
-  "b": 22810,
+  "b": 21177,
   "t": "Branch-and-price certifies each plan with an anytime lower bound;"
  },
  {
-  "a": 22860,
-  "b": 25104,
-  "t": "the certified gap never widens."
+  "a": 21227,
+  "b": 25234,
+  "t": "a dual-channel oracle keeps exact trajectory costs separate from admissible bounds."
  },
  {
   "a": 25600,
-  "b": 28395,
-  "t": "Across all nine benchmark cells,"
+  "b": 29406,
+  "t": "Across nine benchmark cells and three random seeds,"
  },
  {
-  "a": 28445,
-  "b": 33073,
-  "t": "the certified gap tightens from 8.72 to 6.73 percent,"
+  "a": 29456,
+  "b": 33562,
+  "t": "the mean certified gap falls from 7.78 to 6.28 percent,"
  },
  {
-  "a": 33123,
-  "b": 35032,
+  "a": 33612,
+  "b": 35228,
   "t": "with zero degradations."
  },
  {
   "a": 35600,
-  "b": 42064,
-  "t": "On Marina Bay, the planar estimate is 44.6 kilojoules. Under 3D replay,"
+  "b": 42353,
+  "t": "On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay,"
  },
  {
-  "a": 42114,
-  "b": 47072,
-  "t": "the same sortie executes at 356.5 — eight times higher."
+  "a": 42403,
+  "b": 47230,
+  "t": "the same sortie executes at 265.5, 1.7 times higher."
  },
  {
   "a": 47600,
-  "b": 53119,
-  "t": "Hover energy is set by dwell time; the correction comes from flight energy,"
+  "b": 51004,
+  "t": "Hover is unchanged; the gap is in flight energy."
  },
  {
-  "a": 53169,
-  "b": 54788,
-  "t": "mainly overtop climbs."
+  "a": 51054,
+  "b": 57082,
+  "t": "Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent,"
  },
  {
-  "a": 54838,
-  "b": 59227,
-  "t": "Re-sequencing the same customers cuts energy by 24.4 percent."
+  "a": 57132,
+  "b": 59231,
+  "t": "from 265.5 to 209.8 kilojoules."
  },
  {
   "a": 59600,
-  "b": 63394,
-  "t": "The dedicated demo replays the certified SG60 plan;"
+  "b": 61200,
+  "t": "Across all nine instances,"
  },
  {
-  "a": 63444,
-  "b": 68229,
-  "t": "every route stays below the 360-kilojoule usable-battery ceiling."
+  "a": 61250,
+  "b": 64362,
+  "t": "planar plans underestimate mission energy by 1.53 to 2.17 times;"
+ },
+ {
+  "a": 64412,
+  "b": 66649,
+  "t": "18.1 percent breach the 360-kilojoule ceiling,"
+ },
+ {
+  "a": 66699,
+  "b": 68450,
+  "t": "while certified plans save 21 to 37.7 percent."
  },
  {
   "a": 68600,
-  "b": 72902,
+  "b": 72560,
   "t": "Payload and vertical offset are monotone penalties: at full weight,"
  },
  {
-  "a": 72952,
-  "b": 78231,
-  "t": "mean arc energy rises from 15 kilojoules at ten metres to 44 at one hundred twenty."
+  "a": 72610,
+  "b": 78234,
+  "t": "mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres."
  },
  {
   "a": 78600,
-  "b": 80835,
-  "t": "Planar planning is not conservative;"
+  "b": 83831,
+  "t": "Every plan ships with a valid lower bound. The question is not 2D or 3D,"
  },
  {
-  "a": 80885,
-  "b": 84113,
-  "t": "certified 3D planning is the airworthiness baseline."
- },
- {
-  "a": 84163,
-  "b": 87229,
-  "t": "The question is how deeply a city hides its height."
+  "a": 83881,
+  "b": 86664,
+  "t": "but how deeply a city hides its height."
  }
 ]
