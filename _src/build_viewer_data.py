@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Extract authoritative Aero-GCS route/city data for the nine interactive viewers.
 
-Updated for the current ``aero_gcs`` package (online visibility/height-layer
-planner; no offline route table, no legacy ``模型`` module):
+Updated for the current ``aero_gcs`` package (production Height-Layered
+Continuous-height Oracle, HLCO; no offline route table, no legacy ``模型`` module):
 
   * certified routes are read from ``ablation4_post.json`` -> cell ``routes_M4``
     (M4 full-arm dispatch) and arm bounds from cell ``arms.M4``;
   * every leg is replayed through ``aero_gcs.online.OnlineArcOracle``
-    (``planner_mode="visibility_height"``, the same planner used by the solver)
+    (``planner_mode="height_layers"``, the canonical HLCO used by the solver)
     with ``include_trajectory=True``.  The oracle returns the branch label
     (``direct`` / ``overtop`` / ``bypass``), per-leg flight and hover energy and
     the explicit 3D waypoint polyline (including vertical climb/descent pieces)

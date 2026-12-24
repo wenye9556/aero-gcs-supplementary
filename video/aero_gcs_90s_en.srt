@@ -7,15 +7,15 @@ Planar routing treats the shortest path as energy-optimal.
 Aero-GCS tests that assumption in three-dimensional urban airspace.
 
 3
-00:00:09,000 --> 00:00:13,307
-Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics,
+00:00:09,000 --> 00:00:13,448
+Arc energy is generated online by the height-layered continuous-height oracle: BEMT aerodynamics,
 
 4
-00:00:13,357 --> 00:00:16,196
-continuous-height profiles, and explicit building clearance,
+00:00:13,498 --> 00:00:16,249
+exact PAVA height profiles, and explicit building clearance,
 
 5
-00:00:16,246 --> 00:00:17,850
+00:00:16,299 --> 00:00:17,850
 so every climb and detour is priced.
 
 6
@@ -27,52 +27,52 @@ Branch-and-price certifies each plan with an anytime lower bound;
 a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
 
 8
-00:00:25,600 --> 00:00:29,406
-Across nine benchmark cells and three random seeds,
+00:00:25,600 --> 00:00:28,527
+Across nine benchmark cells in the seed-42 campaign,
 
 9
-00:00:29,456 --> 00:00:33,562
-the mean certified gap falls from 7.78 to 6.28 percent,
+00:00:28,577 --> 00:00:31,673
+the mean certified gap falls from 5.81 to 4.57 percent,
 
 10
-00:00:33,612 --> 00:00:35,228
-with zero degradations.
+00:00:31,723 --> 00:00:35,450
+with zero degradations; three-seed replication confirms the ranking.
 
 11
-00:00:35,600 --> 00:00:42,353
-On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay,
+00:00:35,600 --> 00:00:42,299
+On Marina Bay, the planar estimate is 172.3 kilojoules. Under 3D replay,
 
 12
-00:00:42,403 --> 00:00:47,230
-the same sortie executes at 265.5, 1.7 times higher.
+00:00:42,349 --> 00:00:47,230
+the same sortie executes at 229.5, 1.33 times higher.
 
 13
-00:00:47,600 --> 00:00:51,004
-Hover is unchanged; the gap is in flight energy.
+00:00:47,600 --> 00:00:51,363
+Hover is nearly unchanged; the gap is in flight energy.
 
 14
-00:00:51,054 --> 00:00:57,082
-Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent,
+00:00:51,413 --> 00:00:57,160
+Re-sequencing the same customers under 3D physics cuts executed energy by 7 percent,
 
 15
-00:00:57,132 --> 00:00:59,231
-from 265.5 to 209.8 kilojoules.
+00:00:57,210 --> 00:00:59,231
+from 229.5 to 212.9 kilojoules.
 
 16
 00:00:59,600 --> 00:01:01,200
 Across all nine instances,
 
 17
-00:01:01,250 --> 00:01:04,362
-planar plans underestimate mission energy by 1.53 to 2.17 times;
+00:01:01,250 --> 00:01:04,328
+planar plans underestimate mission energy by 1.28 to 1.82 times;
 
 18
-00:01:04,412 --> 00:01:06,649
-18.1 percent breach the 360-kilojoule ceiling,
+00:01:04,378 --> 00:01:06,591
+11.1 percent breach the 360-kilojoule ceiling,
 
 19
-00:01:06,699 --> 00:01:08,450
-while certified plans save 21 to 37.7 percent.
+00:01:06,641 --> 00:01:08,450
+while certified plans save 12.5 to 32.3 percent.
 
 20
 00:01:08,600 --> 00:01:12,560

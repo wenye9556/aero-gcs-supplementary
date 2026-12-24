@@ -11,16 +11,16 @@
  },
  {
   "a": 9000,
-  "b": 13307,
-  "t": "Arc energy is generated online by a visibility and height-layer planner: BEMT aerodynamics,"
+  "b": 13448,
+  "t": "Arc energy is generated online by the height-layered continuous-height oracle: BEMT aerodynamics,"
  },
  {
-  "a": 13357,
-  "b": 16196,
-  "t": "continuous-height profiles, and explicit building clearance,"
+  "a": 13498,
+  "b": 16249,
+  "t": "exact PAVA height profiles, and explicit building clearance,"
  },
  {
-  "a": 16246,
+  "a": 16299,
   "b": 17850,
   "t": "so every climb and detour is priced."
  },
@@ -36,43 +36,43 @@
  },
  {
   "a": 25600,
-  "b": 29406,
-  "t": "Across nine benchmark cells and three random seeds,"
+  "b": 28527,
+  "t": "Across nine benchmark cells in the seed-42 campaign,"
  },
  {
-  "a": 29456,
-  "b": 33562,
-  "t": "the mean certified gap falls from 7.78 to 6.28 percent,"
+  "a": 28577,
+  "b": 31673,
+  "t": "the mean certified gap falls from 5.81 to 4.57 percent,"
  },
  {
-  "a": 33612,
-  "b": 35228,
-  "t": "with zero degradations."
+  "a": 31723,
+  "b": 35450,
+  "t": "with zero degradations; three-seed replication confirms the ranking."
  },
  {
   "a": 35600,
-  "b": 42353,
-  "t": "On Marina Bay, the planar estimate is 155.8 kilojoules. Under 3D replay,"
+  "b": 42299,
+  "t": "On Marina Bay, the planar estimate is 172.3 kilojoules. Under 3D replay,"
  },
  {
-  "a": 42403,
+  "a": 42349,
   "b": 47230,
-  "t": "the same sortie executes at 265.5, 1.7 times higher."
+  "t": "the same sortie executes at 229.5, 1.33 times higher."
  },
  {
   "a": 47600,
-  "b": 51004,
-  "t": "Hover is unchanged; the gap is in flight energy."
+  "b": 51363,
+  "t": "Hover is nearly unchanged; the gap is in flight energy."
  },
  {
-  "a": 51054,
-  "b": 57082,
-  "t": "Re-sequencing the same customers under 3D physics cuts executed energy by 21 percent,"
+  "a": 51413,
+  "b": 57160,
+  "t": "Re-sequencing the same customers under 3D physics cuts executed energy by 7 percent,"
  },
  {
-  "a": 57132,
+  "a": 57210,
   "b": 59231,
-  "t": "from 265.5 to 209.8 kilojoules."
+  "t": "from 229.5 to 212.9 kilojoules."
  },
  {
   "a": 59600,
@@ -81,18 +81,18 @@
  },
  {
   "a": 61250,
-  "b": 64362,
-  "t": "planar plans underestimate mission energy by 1.53 to 2.17 times;"
+  "b": 64328,
+  "t": "planar plans underestimate mission energy by 1.28 to 1.82 times;"
  },
  {
-  "a": 64412,
-  "b": 66649,
-  "t": "18.1 percent breach the 360-kilojoule ceiling,"
+  "a": 64378,
+  "b": 66591,
+  "t": "11.1 percent breach the 360-kilojoule ceiling,"
  },
  {
-  "a": 66699,
+  "a": 66641,
   "b": 68450,
-  "t": "while certified plans save 21 to 37.7 percent."
+  "t": "while certified plans save 12.5 to 32.3 percent."
  },
  {
   "a": 68600,
