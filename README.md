@@ -20,7 +20,7 @@ Three-Dimensional Airspace: A Branch-and-Price Framework with an Online Trajecto
 ## How to view
 
 - **Online:** open the GitHub Pages URL above — everything runs in the browser, no install.
-- **Repository size note:** ~150 MB working tree (~470 MB including git history; the two narrated videos are kept in-repo so a plain clone is fully offline; historical video takes are archived internally and not distributed).
+- **Repository size note:** ~160 MB working tree (~450 MB including git history; the two narrated videos are kept in-repo so a plain clone is fully offline; historical video takes are archived internally and not distributed).
 - **Offline:** clone or download this repository and open `index.html` in any modern browser
   (all pages are self-contained; only the videos reference `video/*.mp4` by relative path).
 
