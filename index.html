@@ -42,6 +42,7 @@
  .note{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
  .note h3{margin:0 0 5px;font-size:11px;color:var(--ink)}
  .note p{margin:0;font-size:10px;color:var(--muted);line-height:1.6}
+ .note a{color:#7dd3fc;text-decoration:none}
  .prov{margin-top:22px;font-size:10px;color:#64748b;line-height:1.7;
   border-top:1px solid var(--line);padding-top:14px}
  .prov b{color:#94a3b8}
@@ -53,17 +54,18 @@
  <div class="eyebrow">AERO-GCS · SUPPLEMENTARY MATERIAL</div>
  <h1>Interactive 3D Flight Plans</h1>
  <p class="lead">
-  Nine certified Aero-GCS plans on real city geometry: Singapore Marina Bay, Shenzhen Futian and
-  Shanghai Lujiazui at 60 / 90 / 120 nodes. Every route is the solver's certified 3D plan
-  (direct / overtop / bypass branches produced by the production <b>HLCO</b> oracle used in the paper),
-  and every route respects the onboard battery ceiling <b>E_usable = 360 kJ</b>.
+  Nine feasible Aero-GCS dispatches with certified open intervals on real city geometry:
+  Singapore Marina Bay, Shenzhen Futian and Shanghai Lujiazui at 60 / 90 / 120 nodes. Every route
+  is replayed by the production <b>HLCO-TG</b> oracle used in the paper (direct / overtop / bypass
+  branches) and respects the onboard battery ceiling <b>E_usable = 360 kJ</b>. The shipped lower bound
+  is valid for every model-feasible continuous trajectory; the gap is not closed.
   Click any cell to orbit the city, inspect per-route energy, and read the altitude–payload profile.
  </p>
  <div class="video">
   <a href="./video/aero_gcs_90s_en.mp4">▶ 90 s paper walkthrough · English</a>
   <a class="alt" href="./video/aero_gcs_90s_zh.mp4">▶ 90 秒论文讲解 · 中文</a>
  </div>
- <p class="note">The 90 s film follows the paper's section order; the nine pages below are the full per-route evidence (SG / SZ / SH × 60 / 90 / 120).</p>
+ <p class="note">The 90 s film summarises the paper's motivation, validation and final nine-cell certificates; the nine pages below are the full per-route evidence (SG / SZ / SH × 60 / 90 / 120). Subtitles: <a href="./video/aero_gcs_90s_en.srt">EN SRT</a> · <a href="./video/aero_gcs_90s_zh.srt">ZH SRT</a>. Data: <a href="./S1_instances/singapore_marinabay_60nodes.json">S1 instance example</a> (all nine in <code>S1_instances/</code>) · <a href="./S2_certified_dispatch.json">S2 dispatch JSON</a>.</p>
 
  <h2>Nine benchmark cells</h2>
  <div class="grid">
@@ -71,65 +73,65 @@
  <div class="cityhead">Singapore Marina Bay<span>SG</span></div>
  <a class="cell" href="./viz/sg_60.html">
  <div class="cell-top"><span class="cell-scale">60<small>nodes</small></span>
-  <span class="cell-gap">gap 1.99%</span></div>
- <div class="cell-meta">K=5 · 5 routes · UB <b>951.73 kJ</b><br>
-  max route <b>212.9 kJ</b> (59.1%)</div>
- <div class="cell-bar"><i style="width:59.1%"></i></div>
+  <span class="cell-gap">gap 3.74%</span></div>
+ <div class="cell-meta">K=5 · 5 routes · LB <b>912.75</b> · UB <b>948.23 kJ</b><br>
+  max route <b>212.3 kJ</b> (59.0%)</div>
+ <div class="cell-bar"><i style="width:59.0%"></i></div>
 </a><a class="cell" href="./viz/sg_90.html">
  <div class="cell-top"><span class="cell-scale">90<small>nodes</small></span>
-  <span class="cell-gap">gap 4.13%</span></div>
- <div class="cell-meta">K=9 · 8 routes · UB <b>1423.91 kJ</b><br>
-  max route <b>230.5 kJ</b> (64.0%)</div>
- <div class="cell-bar"><i style="width:64.0%"></i></div>
+  <span class="cell-gap">gap 4.42%</span></div>
+ <div class="cell-meta">K=9 · 8 routes · LB <b>1351.82</b> · UB <b>1414.36 kJ</b><br>
+  max route <b>229.3 kJ</b> (63.7%)</div>
+ <div class="cell-bar"><i style="width:63.7%"></i></div>
 </a><a class="cell" href="./viz/sg_120.html">
  <div class="cell-top"><span class="cell-scale">120<small>nodes</small></span>
-  <span class="cell-gap">gap 4.83%</span></div>
- <div class="cell-meta">K=13 · 11 routes · UB <b>1914.57 kJ</b><br>
-  max route <b>270.0 kJ</b> (75.0%)</div>
- <div class="cell-bar"><i style="width:75.0%"></i></div>
+  <span class="cell-gap">gap 5.83%</span></div>
+ <div class="cell-meta">K=13 · 11 routes · LB <b>1786.68</b> · UB <b>1897.34 kJ</b><br>
+  max route <b>235.0 kJ</b> (65.3%)</div>
+ <div class="cell-bar"><i style="width:65.3%"></i></div>
 </a>
 </div>
 <div class="citycol">
  <div class="cityhead">Shenzhen Futian<span>SZ</span></div>
  <a class="cell" href="./viz/sz_60.html">
  <div class="cell-top"><span class="cell-scale">60<small>nodes</small></span>
-  <span class="cell-gap">gap 3.18%</span></div>
- <div class="cell-meta">K=5 · 5 routes · UB <b>1073.66 kJ</b><br>
-  max route <b>333.9 kJ</b> (92.8%)</div>
- <div class="cell-bar"><i style="width:92.8%"></i></div>
+  <span class="cell-gap">gap 4.23%</span></div>
+ <div class="cell-meta">K=5 · 5 routes · LB <b>1022.99</b> · UB <b>1068.16 kJ</b><br>
+  max route <b>334.5 kJ</b> (92.9%)</div>
+ <div class="cell-bar"><i style="width:92.9%"></i></div>
 </a><a class="cell" href="./viz/sz_90.html">
  <div class="cell-top"><span class="cell-scale">90<small>nodes</small></span>
-  <span class="cell-gap">gap 4.84%</span></div>
- <div class="cell-meta">K=9 · 8 routes · UB <b>1545.76 kJ</b><br>
-  max route <b>322.2 kJ</b> (89.5%)</div>
- <div class="cell-bar"><i style="width:89.5%"></i></div>
+  <span class="cell-gap">gap 5.78%</span></div>
+ <div class="cell-meta">K=9 · 8 routes · LB <b>1443.41</b> · UB <b>1531.96 kJ</b><br>
+  max route <b>321.7 kJ</b> (89.3%)</div>
+ <div class="cell-bar"><i style="width:89.3%"></i></div>
 </a><a class="cell" href="./viz/sz_120.html">
  <div class="cell-top"><span class="cell-scale">120<small>nodes</small></span>
-  <span class="cell-gap">gap 5.71%</span></div>
- <div class="cell-meta">K=13 · 11 routes · UB <b>1988.71 kJ</b><br>
-  max route <b>320.4 kJ</b> (89.0%)</div>
- <div class="cell-bar"><i style="width:89.0%"></i></div>
+  <span class="cell-gap">gap 5.55%</span></div>
+ <div class="cell-meta">K=13 · 12 routes · LB <b>1843.29</b> · UB <b>1951.69 kJ</b><br>
+  max route <b>303.0 kJ</b> (84.2%)</div>
+ <div class="cell-bar"><i style="width:84.2%"></i></div>
 </a>
 </div>
 <div class="citycol">
  <div class="cityhead">Shanghai Lujiazui<span>SH</span></div>
  <a class="cell" href="./viz/sh_60.html">
  <div class="cell-top"><span class="cell-scale">60<small>nodes</small></span>
-  <span class="cell-gap">gap 1.48%</span></div>
- <div class="cell-meta">K=5 · 5 routes · UB <b>1074.60 kJ</b><br>
-  max route <b>297.3 kJ</b> (82.6%)</div>
- <div class="cell-bar"><i style="width:82.6%"></i></div>
+  <span class="cell-gap">gap 3.59%</span></div>
+ <div class="cell-meta">K=5 · 5 routes · LB <b>1027.28</b> · UB <b>1065.55 kJ</b><br>
+  max route <b>296.9 kJ</b> (82.5%)</div>
+ <div class="cell-bar"><i style="width:82.5%"></i></div>
 </a><a class="cell" href="./viz/sh_90.html">
  <div class="cell-top"><span class="cell-scale">90<small>nodes</small></span>
-  <span class="cell-gap">gap 6.45%</span></div>
- <div class="cell-meta">K=9 · 9 routes · UB <b>1573.26 kJ</b><br>
-  max route <b>283.3 kJ</b> (78.7%)</div>
+  <span class="cell-gap">gap 5.15%</span></div>
+ <div class="cell-meta">K=9 · 9 routes · LB <b>1485.69</b> · UB <b>1566.44 kJ</b><br>
+  max route <b>283.1 kJ</b> (78.7%)</div>
  <div class="cell-bar"><i style="width:78.7%"></i></div>
 </a><a class="cell" href="./viz/sh_120.html">
  <div class="cell-top"><span class="cell-scale">120<small>nodes</small></span>
-  <span class="cell-gap">gap 8.52%</span></div>
- <div class="cell-meta">K=12 · 11 routes · UB <b>2027.06 kJ</b><br>
-  max route <b>295.0 kJ</b> (81.9%)</div>
+  <span class="cell-gap">gap 6.07%</span></div>
+ <div class="cell-meta">K=12 · 11 routes · LB <b>1894.13</b> · UB <b>2016.45 kJ</b><br>
+  max route <b>294.8 kJ</b> (81.9%)</div>
  <div class="cell-bar"><i style="width:81.9%"></i></div>
 </a>
 </div>
@@ -137,8 +139,9 @@
 
  <h2>What the three numbers mean</h2>
  <div class="notes">
-  <div class="note"><h3>Certified gap</h3><p>The reported plan ships with a proven lower bound:
-   gap = (UB − LB)/UB. Values are the M4 certificate from the same base run.</p></div>
+  <div class="note"><h3>Open-interval gap</h3><p>The plan ships with a proven global lower bound:
+   gap = (UB − LB)/UB. All nine certificates have status <code>open_interval</code>:
+   LB ≤ Z<sup>cont</sup> ≤ UB, not a closed optimum.</p></div>
   <div class="note"><h3>Route energy vs 360 kJ</h3><p>Each bar is one sortie's executed energy
    (hover + flight). The dotted red line is the usable battery. No certified route crosses it.</p></div>
   <div class="note"><h3>Branch decomposition</h3><p>Blue = direct cruise, orange = vertical overtop,
@@ -146,10 +149,11 @@
  </div>
 
  <div class="prov">
-  <b>Data provenance.</b> Building footprints, customer coordinates, route plans, and M4 certificates
-  are consolidated in <code>_src/viewer_data/*.json</code> (real LOD1 prisms, 342 / 138 / 206 buildings
-  for SG / SZ / SH). Battery ceiling: 360 kJ. No synthetic geometry,
-  no manual route edits. All pages run offline from <code>assets/plotly.min.js</code>.
+  <b>Data provenance.</b> Building footprints, customer coordinates, final feasible route plans, and
+  online depth-flow/HLCO-TG open-interval certificates are consolidated in
+  <code>_src/viewer_data/*.json</code> (real LOD1 prisms, 342 / 138 / 206 buildings for SG / SZ / SH).
+  Battery ceiling: 360 kJ. No synthetic geometry, no manual route edits. All pages run offline from
+  <code>assets/plotly.min.js</code>.
  </div>
 </div>
 </body>

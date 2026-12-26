@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Aero-GCS · the flat map lies · v6</title>
+<title>Aero-GCS · certified open intervals · 90 s</title>
 <style>
   html, body { margin: 0; background: #050A14; }
   #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
@@ -599,59 +599,59 @@ function paperFig(key, x, y, w, h, cap) {
 
 const TX = EN ? {
   eyebrow: "AERO-GCS · SG60 · SINGAPORE MARINA BAY",
-  h: ["A planar map hides the third dimension", "The shortest line is not the cheapest flight", "The error is systemic", "The mechanism is not hover", "Access order is a decision variable", "How deeply a city hides its height", "Certified, not heuristic"],
-  hs: ["one real sortie · 10 customers · 342 buildings", "executed under BEMT 3D physics", "nine instances · 60 / 90 / 120 nodes", "hover holds · avoidance flight collapses", "same customers · re-sequenced under 3D physics", "real cities · the correction is morphology-dependent", "a lower bound ships with every plan"],
-  plan: ["PLAN · 2D", "172.3 kJ", "the flat map's estimate"], exec: ["EXECUTED · 3D", "229.5 kJ", "1.33× the planar estimate"], opt: ["RE-SEQUENCED · 3D", "212.9 kJ", "−7.2% · same customers"],
-  n1: ["Nine instances, one pattern", "L1 planar lower bound → L2 executed in 3D → L3 re-sequenced"],
-  n2: ["Hover is nearly unchanged. Flight is not.", "60-node fleets · hollow 2D plan → filled 3D executed"],
+  h: ["A planar map hides the third dimension", "Arc energy is generated online", "The error is systemic", "The shortest line is not the cheapest flight", "Access order is a decision variable", "How deeply a city hides its height", "Certified, not heuristic"],
+  hs: ["one real sortie · 11 customers · 342 buildings", "HLCO-TG · BEMT physics · explicit 3D clearance", "nine instances · historical 2D replay diagnostic", "same sortie · planar estimate vs height-layer replay", "same customers · re-sequenced under 3D physics", "60-node cities · 3D replay ÷ planar estimate", "feasible UB · global LB · open interval"],
+  plan: ["PLAN · 2D", "172.3 kJ", "historical planar estimate"], exec: ["EXECUTED · 3D", "228.1 kJ", "1.32× the planar estimate"], opt: ["RE-SEQUENCED · 3D", "212.3 kJ", "−6.9% · same 11 customers"],
+  n1: ["Nine cells, one honest bracket", "LB valid for every continuous trajectory → feasible HLCO-TG UB"],
+  n2: ["Hover is nearly flat. Flight is not.", "planar plan replayed in 3D → re-sequenced 3D"],
   n3: ["Morphology sets the correction", "real 60-node cities, same camera framing"],
-  fleetFoot: "8 / 72 sorties exceed 360 kJ · worst 702 kJ · fleet totals",
-  chanFoot: "single sortie: hover +0.9 kJ · flight −17.5 kJ",
+  fleetFoot: "13 / 72 sorties exceed 360 kJ · worst 716 kJ · historical 2D replay",
+  chanFoot: "single sortie: hover ~flat · flight falls on re-sequencing",
   hover: "HOVER", flight: "FLIGHT", l1: "L1", l2: "L2", l3: "L3",
-  cert: ["MEAN CERTIFIED GAP · SEED 42", "5.81%", "→ 4.57% after tightening"],
-  endTitle: "Every plan ships with a certificate.",
-  endFinal: "The question is not 2D or 3D, but how deeply a city hides its height.",
-  endStats: [["5.81% → 4.57%", "mean certified gap · seed 42"], ["−1.24 pp", "zero degradation"], ["951.7 kJ", "SG60 upper bound"]],
-  prov: "data: sg_60 / sz_60 / sh_60.json · real footprints · sha256 03ef4e0a…  |  video_data_90.json · sha256 bdd912ff…",
-  cred: "Aero-GCS · certified energy-optimal multi-UAV delivery · interactive plans in supplementary index.html",
+  cert: ["MEAN OPEN-INTERVAL GAP · NINE CELLS", "4.93%", "range 3.59%–6.07% · all open intervals"],
+  endTitle: "Every plan ships with a valid certificate.",
+  endFinal: "A certified lower bound turns a plan into an auditable statement.",
+  endStats: [["3.59%–6.07%", "nine open-interval gaps"], ["4.93%", "nine-cell mean gap"], ["948.23 kJ", "SG60 feasible UB"]],
+  prov: "data: final viewer_data/*.json · real LOD1 footprints · certificates: large_instance_certificates.json",
+  cred: "Aero-GCS · online continuous-height certification · interactive plans in supplementary index.html",
   node: "Rooftop Helipad 20 · CapitaSpring · 285 m",
-  legend: [["executed · 3D", "229.5 kJ"], ["planar · 2D", "172.3 kJ"]],
-  mEyebrow: "MORPHOLOGY · 3-SCALE MEAN",
+  legend: [["executed · 3D", "228.1 kJ"], ["planar · 2D", "172.3 kJ"]],
+  mEyebrow: "MORPHOLOGY · 60-NODE 3D REPLAY / PLAN",
   mBuild: (n) => `${n} buildings`,
   mMax: (m) => `max ${m} m`,
-  mCorr: "correction",
+  mCorr: "3D replay ÷ planar",
 } : {
   eyebrow: "AERO-GCS · SG60 · 新加坡滨海湾",
-  h: ["平面地图，藏起了第三维度", "最短的线，不是最省的航线", "偏差是系统性的", "原因不在悬停", "访问顺序本身就是决策变量", "城市把高度藏得多深", "可认证，而非启发式"],
-  hs: ["一次真实架次 · 10 个客户 · 342 栋建筑", "按 BEMT 三维物理执行", "九个算例 · 60 / 90 / 120 节点", "悬停几乎不变 · 避障飞行大幅收缩", "同一客户集 · 在三维物理下重排", "真实城市 · 修正幅度由形态决定", "每个方案都附带一份下界证书"],
-  plan: ["PLAN · 2D", "172.3 kJ", "如果城市真是平的"], exec: ["EXECUTED · 3D", "229.5 kJ", "平面估计的 1.33 倍"], opt: ["RE-SEQUENCED · 3D", "212.9 kJ", "−7.2% · 同一客户集"],
-  n1: ["九个算例，一个规律", "L1 平面下界 → L2 三维执行 → L3 重排"],
-  n2: ["悬停几乎不变，飞行不是", "60 节点机队 · 空心 平面 → 实心 三维"],
+  h: ["平面地图，藏起了第三维度", "弧段能量由预言机在线生成", "偏差是系统性的", "最短的线，不是最省的航线", "访问顺序本身就是决策变量", "城市把高度藏得多深", "可认证，而非启发式"],
+  hs: ["一次真实架次 · 11 个客户 · 342 栋建筑", "HLCO-TG · BEMT 物理 · 显式三维净空", "九个算例 · 历史平面回放诊断", "同一架次 · 平面估计 vs 高度层回放", "同一客户集 · 在三维物理下重排", "60 节点城市 · 三维回放 ÷ 平面估计", "可行上界 · 全局下界 · 开放区间"],
+  plan: ["PLAN · 2D", "172.3 kJ", "历史平面估计"], exec: ["EXECUTED · 3D", "228.1 kJ", "平面估计的 1.32 倍"], opt: ["RE-SEQUENCED · 3D", "212.3 kJ", "−6.9% · 同一 11 个客户"],
+  n1: ["九个算例，一个诚实的区间", "下界对每条连续轨迹有效 → 可行 HLCO-TG 上界"],
+  n2: ["悬停几乎不变，飞行不是", "平面方案三维回放 → 三维重排"],
   n3: ["修正幅度由城市形态决定", "真实 60 节点城市 · 同一机位"],
-  fleetFoot: "8 / 72 架次超过 360 千焦 · 最差 702 千焦 · 舰队总量",
-  chanFoot: "单架次：悬停 +0.9 千焦 · 飞行 −17.5 千焦",
+  fleetFoot: "13 / 72 架次超过 360 千焦 · 最差 716 千焦 · 历史平面回放",
+  chanFoot: "单架次：悬停几乎不变 · 重排后飞行能耗下降",
   hover: "悬停", flight: "飞行", l1: "L1", l2: "L2", l3: "L3",
-  cert: ["平均认证间隙 · 种子 42", "5.81%", "→ 证书收紧后 4.57%"],
-  endTitle: "每个方案，都附带一份证书。",
-  endFinal: "关键不是二维还是三维，而是城市把高度藏得多深。",
-  endStats: [["5.81% → 4.57%", "平均认证间隙 · 种子 42"], ["−1.24 pp", "零退化"], ["951.7 kJ", "SG60 认证上界"]],
-  prov: "数据：sg_60 / sz_60 / sh_60.json · 真实建筑轮廓 · sha256 03ef4e0a…  |  video_data_90.json · sha256 bdd912ff…",
-  cred: "Aero-GCS · 可认证能耗最优多无人机配送 · 交互式方案见补充材料 index.html",
+  cert: ["平均开放区间间隙 · 九个算例", "4.93%", "范围 3.59%–6.07% · 全部为开放区间"],
+  endTitle: "每个方案，都附带一份有效证书。",
+  endFinal: "认证下界把一份方案变成可审计的陈述。",
+  endStats: [["3.59%–6.07%", "九个开放区间间隙"], ["4.93%", "九算例平均间隙"], ["948.23 kJ", "SG60 可行上界"]],
+  prov: "数据：最终 viewer_data/*.json · 真实 LOD1 建筑轮廓 · 证书：large_instance_certificates.json",
+  cred: "Aero-GCS · 在线连续高度认证 · 交互式方案见补充材料 index.html",
   node: "屋顶停机坪 20 · CapitaSpring · 285 米",
-  legend: [["三维执行", "229.5 千焦"], ["平面路径", "172.3 千焦"]],
-  mEyebrow: "形态学 · 三规模均值",
+  legend: [["三维执行", "228.1 千焦"], ["平面路径", "172.3 千焦"]],
+  mEyebrow: "形态学 · 60 节点三维回放 / 平面",
   mBuild: (n) => `${n} 栋建筑`,
   mMax: (m) => `最高 ${m} 米`,
-  mCorr: "修正",
+  mCorr: "三维回放 ÷ 平面",
 };
 const CITY_NAME = { sg: EN ? "Singapore Marina Bay" : "新加坡 滨海湾", sz: EN ? "Shenzhen Futian" : "深圳 福田", sh: EN ? "Shanghai Lujiazui" : "上海 陆家嘴" };
 const CITY_SHORT = { sg: "SG", sz: "SZ", sh: "SH" };
 const CITY_COL = { sg: C.cyan, sz: C.magenta, sh: C.orange };
-const actIdx = (t) => t < 10000 ? 0 : t < 24000 ? 1 : t < 37000 ? 2 : t < 49000 ? 3 : t < 61000 ? 4 : t < 78000 ? 5 : 6;
+const actIdx = (t) => t < 10000 ? 0 : t < 24000 ? 1 : t < 37000 ? 2 : t < 49000 ? 3 : t < 61000 ? 4 : t < 68500 ? 5 : 6;
 
 function headline(t) {
-  const a = [0, 10000, 24000, 37000, 49000, 61000, 78000][actIdx(t)];
-  const b = [10000, 24000, 37000, 49000, 61000, 78000, 86000][actIdx(t)];
+  const a = [0, 10000, 24000, 37000, 49000, 61000, 68500][actIdx(t)];
+  const b = [10000, 24000, 37000, 49000, 61000, 68500, 86000][actIdx(t)];
   const al = Math.max(0, Math.min(1, (t - (a + 100)) / 150, ((b - 70) - t) / 150)); if (al <= 0) return;
   G.globalAlpha = al;
   txt(TX.eyebrow, 96, 84, 16, C.cyanSoft, 700, "left", 2.4);
@@ -659,7 +659,7 @@ function headline(t) {
   G.font = `600 21px ${CJK}`; G.textAlign = "left"; G.fillStyle = "rgba(2,6,12,.88)"; G.fillText(TX.hs[actIdx(t)], 97.5, 185.5);
   txt(TX.hs[actIdx(t)], 96, 184, 21, "#B9CBDD", 600);
   G.fillStyle = C.cyan; G.fillRect(96, 211, 54, 3);
-  const tags = EN ? ["ENERGY", "AVOIDANCE", "BENCHMARK", "CERTIFIED"] : ["能耗", "避障", "实验", "算法"];
+  const tags = EN ? ["ENERGY", "AVOIDANCE", "BENCHMARK", "CERTIFIED"] : ["能耗", "避障", "实验", "认证"];
   const active = [0, 1, 2, 1, 0, 2, 3][actIdx(t)];
   G.font = `700 13px ${PAPER}`; G.textAlign = "left";
   let tx = 1824;
@@ -678,7 +678,7 @@ function counter(t) {
   else if (t < 24000) { a = Math.min(1, (t - 10400) / 250, (22800 - t) / 200); label = TX.exec[0]; value = TX.exec[1]; sub = TX.exec[2]; accent = PC.orange; }
   else if (t < 49000) a = 0;
   else if (t < 61000) { a = Math.min(1, (t - 49300) / 250, (60300 - t) / 200); label = TX.opt[0]; value = TX.opt[1]; sub = TX.opt[2]; accent = PC.orange; }
-  else if (t >= 78000) { a = Math.min(1, (t - 78200) / 250, (85600 - t) / 200); label = TX.cert[0]; value = TX.cert[1]; sub = TX.cert[2]; accent = PC.blue; }
+  else if (t >= 68500) { a = Math.min(1, (t - 68700) / 250, (85600 - t) / 200); label = TX.cert[0]; value = TX.cert[1]; sub = TX.cert[2]; accent = PC.blue; }
   if (!a || a <= 0) return;
   G.globalAlpha = Math.min(1, a);
   pCard(96, 792, 410, 148);
@@ -692,7 +692,7 @@ function panelC(t) {
   const a = Math.max(0, Math.min(1, (t - 24550) / 200, (36500 - t) / 180)); if (a <= 0) return;
   G.globalAlpha = a;
   paperFig("fig5", 700, 252, 1180, 470,
-    EN ? "Fig. 5 · 2D plan vs 3D execution, nine cells" : "图 5 · 九个算例：二维规划 vs 三维执行");
+    EN ? "HISTORICAL DIAGNOSTIC · 2D plan vs 3D replay" : "历史诊断 · 二维规划 vs 三维回放");
   G.globalAlpha = 1;
 }
 function panelD(t) {
@@ -702,24 +702,24 @@ function panelD(t) {
   if (f6 > 0) {
     G.globalAlpha = a * f6;
     paperFig("fig6", 760, 286, 1120, 446,
-      EN ? "Fig. 6 · energy structure, four channels" : "图 6 · 四类能耗通道分解");
+      EN ? "ILLUSTRATIVE SORTIE · energy structure" : "示例架次 · 能耗结构");
   }
   if (f7 > 0) {
     G.globalAlpha = a * f7;
     paperFig("fig7c", 800, 236, 1000, 590,
-      EN ? "Fig. 7(c) · altitude profile of the same sortie" : "图 7(c) · 同一架次的高度剖面");
+      EN ? "ALTITUDE PROFILE · re-sequenced sortie" : "高度剖面 · 重排后的架次");
   }
   G.globalAlpha = 1;
 }
 function panelE(t) {
-  const a = Math.max(0, Math.min(1, (t - 78300) / 220, (85400 - t) / 200)); if (a <= 0) return;
+  const a = Math.max(0, Math.min(1, (t - 68400) / 220, (85400 - t) / 200)); if (a <= 0) return;
   G.globalAlpha = a;
   paperFig("fig3", 880, 178, 980, 760,
-    EN ? "Fig. 3 · certified gap bands, nine instances" : "图 3 · 九个算例的认证间隙带");
+    EN ? "OPEN INTERVALS · nine online certificates" : "开放区间 · 九个在线证书");
   G.globalAlpha = 1;
 }
 function morphCard(t) {
-  const a = Math.max(0, Math.min(1, (t - 61600) / 180, (77400 - t) / 180)); if (a <= 0) return;
+  const a = Math.max(0, Math.min(1, (t - 61800) / 180, (68400 - t) / 180)); if (a <= 0) return;
   const id = t < 67980 ? "sz" : t < 71920 ? "sh" : "sg";
   const c = VD.cities.find((q) => q.id === id);
   G.globalAlpha = a;
@@ -730,9 +730,9 @@ function morphCard(t) {
   pTxt(`${c.buildings}`, 122, 876, 30, PC.ink, 700);
   pTxt(EN ? "buildings" : "栋建筑", 122 + 62, 878, 15, PC.muted, 500);
   pTxt(TX.mMax(Math.round(c.max_h)), 122 + 190, 878, 14, PC.muted, 500);
-  pTxt(`${c.delta_pct > 0 ? "+" : "−"}${Math.abs(c.delta_pct).toFixed(1)}%`, 634, 872, 36, PC.orange, 700, "right");
+  pTxt(`${c.ratio.toFixed(2)}×`, 634, 872, 36, PC.orange, 700, "right");
   pTxt(TX.mCorr, 634, 906, 13, PC.muted, 500, "right");
-  const bw = 300, frac = Math.min(1, Math.abs(c.delta_pct) / 25);
+  const bw = 300, frac = Math.min(1, Math.abs(c.ratio - 1) / 1.25);
   G.fillStyle = "#ECEFF1"; G.fillRect(122, 920, bw, 5);
   G.fillStyle = PC.orange; G.fillRect(122, 920, bw * frac, 5);
   G.globalAlpha = 1;

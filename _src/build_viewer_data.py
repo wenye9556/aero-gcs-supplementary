@@ -1,30 +1,23 @@
 # -*- coding: utf-8 -*-
 """Extract authoritative Aero-GCS route/city data for the nine interactive viewers.
 
-Updated for the current ``aero_gcs`` package (production Height-Layered
-Continuous-height Oracle, HLCO; no offline route table, no legacy ``模型`` module):
-
-  * certified routes are read from ``ablation4_post.json`` -> cell ``routes_M4``
-    (M4 full-arm dispatch) and arm bounds from cell ``arms.M4``;
-  * every leg is replayed through ``aero_gcs.online.OnlineArcOracle``
-    (``planner_mode="height_layers"``, the canonical HLCO used by the solver)
-    with ``include_trajectory=True``.  The oracle returns the branch label
-    (``direct`` / ``overtop`` / ``bypass``), per-leg flight and hover energy and
-    the explicit 3D waypoint polyline (including vertical climb/descent pieces)
-    which is used verbatim for the viewer geometry;
-  * the summed replay is checked against ``routes_M4`` route costs / M4 UB and,
-    when available, against ``p4_energy_decomposition.json`` branch composition.
+Data source is the canonical final certificate file
+``results/logs/large_instance_certificates.json`` (online ordered depth-flow LB
+and all-layer HLCO-TG UB).  Every route sequence in that file is replayed
+through the production ``aero_gcs.online.OnlineArcOracle`` in height-layer mode
+with the canonical planner kwargs; the explicit 3D polylines and branch labels
+returned by the oracle are used verbatim.  No stored energies or trajectories
+are read.
 
 Inputs (read-only, provided by the calling workspace via environment variables;
 no machine-specific paths are hardcoded):
-  AERO_PROJECT_DIR  authoritative Aero-GCS project root (default: sibling
-                    ``../project_2_uav_continuous_height`` of this repository)
-  AERO_CITY_DIR     directory of per-city instance JSON files ({city}_{n}nodes.json)
-                    (default: $AERO_PROJECT_DIR/data/instances)
-  AERO_ABLATION     ablation certificate JSON (default:
-                    $AERO_PROJECT_DIR/results/logs/ablation4_post.json)
-  AERO_P4_DECOMP    optional four-channel decomposition JSON used for validation
-                    (default: $AERO_PROJECT_DIR/results/logs/p4_energy_decomposition.json)
+  AERO_PROJECT_DIR        authoritative Aero-GCS project root (auto-detected:
+                          repository parent, else a sibling
+                          ``project_2_uav_continuous_height``)
+  AERO_CITY_DIR           directory of instance JSON files
+                          (default: $AERO_PROJECT_DIR/data/instances)
+  AERO_CERTIFICATES       final certificate JSON (default:
+                          $AERO_PROJECT_DIR/results/logs/large_instance_certificates.json)
 
 Outputs:
   _src/viewer_data/{cell}.json   one compact payload per benchmark cell
@@ -35,10 +28,18 @@ import json
 import math
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PROJECT_DIR = REPO_ROOT.parent / "project_2_uav_continuous_height"
+_CANDIDATES = [
+    REPO_ROOT.parent,
+    REPO_ROOT.parent / "project_2_uav_continuous_height",
+]
+DEFAULT_PROJECT_DIR = next(
+    (p for p in _CANDIDATES if (p / "data" / "instances").is_dir()),
+    _CANDIDATES[0],
+)
 PROJECT_DIR = Path(os.environ.get("AERO_PROJECT_DIR", DEFAULT_PROJECT_DIR))
 SRC_DIR = PROJECT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
@@ -47,10 +48,10 @@ if str(SRC_DIR) not in sys.path:
 from aero_gcs.online import OnlineArcOracle, buildings_from_data  # noqa: E402
 
 CITY_DIR = Path(os.environ.get("AERO_CITY_DIR", PROJECT_DIR / "data" / "instances"))
-ABL_PATH = Path(os.environ.get(
-    "AERO_ABLATION", PROJECT_DIR / "results" / "logs" / "ablation4_post.json"))
-P4_PATH = Path(os.environ.get(
-    "AERO_P4_DECOMP", PROJECT_DIR / "results" / "logs" / "p4_energy_decomposition.json"))
+CERT_PATH = Path(os.environ.get(
+    "AERO_CERTIFICATES",
+    PROJECT_DIR / "results" / "logs" / "large_instance_certificates.json",
+))
 OUT_DIR = Path(__file__).resolve().parent / "viewer_data"
 
 CITIES = {
@@ -61,6 +62,9 @@ CITIES = {
 SCALES = (60, 90, 120)
 E_MAX_KJ = 360.0
 BRANCHES = ("direct", "overtop", "bypass")
+PLANNER_KW = dict(profile_mode="lp", candidate_mode="height_layers",
+                  lp_top_k=0, n_segments=60,
+                  tangent_candidates=True, tangent_max_caps=None)
 
 
 def load_json(path):
@@ -69,13 +73,7 @@ def load_json(path):
 
 
 def leg_polyline(leg, pos):
-    """Return the explicit 3D polyline for one replayed leg.
-
-    The online visibility/height-layer planner already returns the validated
-    waypoint sequence (with vertical endpoint maneuvers), so the viewer uses
-    that geometry directly.  A straight-line fallback is kept only for
-    degenerate/zero-length or legacy-fallback legs.
-    """
+    """Return the explicit 3D polyline for one replayed leg."""
     poly = leg.get("polyline_3d") or []
     if poly:
         return [(float(p[0]), float(p[1]), float(p[2])) for p in poly]
@@ -84,10 +82,7 @@ def leg_polyline(leg, pos):
 
 
 def prism_mesh(items, use_intensity):
-    """Build a Plotly mesh3d + edge payload for prisms.
-
-    items: list of dicts {poly:[(x,y)...], z0, z1}
-    """
+    """Build a Plotly mesh3d + edge payload for prisms."""
     vx, vy, vz, inten = [], [], [], []
     ii, jj, kk = [], [], []
     ex, ey, ez = [], [], []
@@ -136,32 +131,21 @@ def prism_mesh(items, use_intensity):
     }
 
 
-def fleet_k(customers, n):
-    demand = sum(float(c.get("demand_kg", 0.0)) for c in customers)
-    return int(math.ceil(demand / 1.0) + max(0, math.ceil((n - 60) / 30.0))), demand
-
-
-def replay_route(oracle, route):
-    """Replay one certified M4 route through the online 3D oracle.
-
-    Returns the oracle replay dict with explicit ``polyline_3d`` per leg.
-    """
-    seq = [int(v) for v in route["sequence"]]
-    return oracle.replay_route(seq, include_trajectory=True)
-
-
-def build_cell(ab, n, abl, p4=None):
+def build_cell(ab, n, certs):
     city_id, city_label = CITIES[ab]
     cell = f"{ab}_{n}"
     gis = load_json(CITY_DIR / f"{city_id}_{n}nodes.json")
-    routes_raw = list(abl[cell]["routes_M4"])
+    entry = certs["instances"][cell]
+    routes_raw = entry["routes"]
 
     customers = gis["customers"]
     pos = [tuple(float(v) for v in c["pos"]) for c in customers]
+    dem_g = [int(round(float(c.get("demand_kg", 0.0)) * 1000.0)) for c in customers]
     blds = list(gis.get("buildings", []))
     bridges = list(gis.get("skybridges", []))
     oracle = OnlineArcOracle(customers, buildings_from_data(gis),
-                             use_optimal_speed=True)
+                             planner_mode="height_layers",
+                             planner_kwargs=dict(PLANNER_KW))
 
     building_items, bridge_items = [], []
     for b in blds:
@@ -187,9 +171,21 @@ def build_cell(ab, n, abl, p4=None):
     replay_branch_kj = {b: 0.0 for b in BRANCHES}
     replay_leg_counts = {b: 0 for b in BRANCHES}
     max_route_err = 0.0
-    for ridx, rt in enumerate(routes_raw):
-        seq = [int(v) for v in rt["sequence"]]
-        rp = replay_route(oracle, rt)
+    seen_customers = []
+    min_margin = float("inf")
+    all_feasible = True
+    for ridx, seq_raw in enumerate(routes_raw):
+        seq = [int(v) for v in seq_raw]
+        if len(seq) < 3 or seq[0] != 0 or seq[-1] != 0:
+            raise AssertionError(f"{cell}: malformed route sequence {seq}")
+        internals = seq[1:-1]
+        if any(v < 1 or v >= len(customers) for v in internals):
+            raise AssertionError(f"{cell}: invalid customer id in {seq}")
+        if len(set(internals)) != len(internals):
+            raise AssertionError(f"{cell}: repeated customer in {seq}")
+        seen_customers.extend(internals)
+        load_g = sum(dem_g[v] for v in internals)
+        rp = oracle.replay_route(seq, include_trajectory=True)
         points, s = [], 0.0
         flight_by_branch = {b: 0.0 for b in BRANCHES}
         branch_counts = {b: 0 for b in BRANCHES}
@@ -200,6 +196,10 @@ def build_cell(ab, n, abl, p4=None):
             branch = str(leg["branch"]).replace("legacy_fallback_", "")
             if branch not in BRANCHES:
                 branch = "direct"
+            all_feasible = all_feasible and bool(leg.get("feasible"))
+            m = leg.get("clearance_margin_m")
+            if m is not None:
+                min_margin = min(min_margin, float(m))
             pts = leg_polyline(leg, pos)
             leg_flight_kj = float(leg["flight_J"]) / 1000.0
             leg_hover_kj = float(leg["hover_J"]) / 1000.0
@@ -226,15 +226,13 @@ def build_cell(ab, n, abl, p4=None):
             replay_branch_kj[branch] += leg_flight_kj
             replay_leg_counts[branch] += 1
         flight_kj = sum(flight_by_branch.values())
-        energy_kj = float(rt["cost_kJ"])
-        replay_total_kj += float(rp["total_J"]) / 1000.0
-        max_route_err = max(max_route_err,
-                            abs(float(rp["total_J"]) / 1000.0 - energy_kj))
+        energy_kj = float(rp["total_J"]) / 1000.0
+        replay_total_kj += energy_kj
         routes.append({
             "id": ridx,
             "sequence": seq,
             "customers": max(0, len(seq) - 2),
-            "load_g": float(rt.get("load_g", 0.0)),
+            "load_g": float(load_g),
             "energy_kJ": round(energy_kj, 3),
             "flight_kJ": round(flight_kj, 3),
             "hover_kJ": round(hover_kj, 3),
@@ -244,13 +242,18 @@ def build_cell(ab, n, abl, p4=None):
             "legs": legs_out,
         })
 
+    if sorted(seen_customers) != list(range(1, len(customers))):
+        raise AssertionError(f"{cell}: route sequences do not partition customers 1..{len(customers)-1}")
+
     costs = [r["energy_kJ"] for r in routes]
     max_route = max(costs) if costs else 0.0
-    k, demand = fleet_k(customers, n)
-    m4 = abl[cell]["arms"]["M4"]
-    lb = float(m4["lb_kJ"])
-    ub = float(m4["ub_kJ"])
-    gap = float(m4["gap_pct"])
+    demand = sum(float(c.get("demand_kg", 0.0)) for c in customers)
+    k = int(entry["K"])
+    if len(routes) != k and len(routes) > k:
+        raise AssertionError(f"{cell}: {len(routes)} routes exceed fleet K={k}")
+    lb = float(entry["lb_kJ"])
+    ub = float(entry["ub_kJ"])
+    gap = float(entry["gap_pct"])
 
     xs, ys = [], []
     for b in building_items + bridge_items:
@@ -273,8 +276,10 @@ def build_cell(ab, n, abl, p4=None):
         "n_skybridges": len(bridge_items),
         "fleet": {"K": k, "routes": len(routes), "demand_kg": round(demand, 4)},
         "certificate": {
-            "ub_kJ": round(ub, 4), "lb_kJ": round(lb, 4),
-            "gap_pct": round(gap, 4), "arm": "M4",
+            "status": str(entry.get("status", "open_interval")),
+            "ub_kJ": round(ub, 6), "lb_kJ": round(lb, 6),
+            "gap_pct": round(gap, 6),
+            "arm": "online depth-flow LB / HLCO-TG feasible UB",
         },
         "battery": {
             "E_MAX_kJ": E_MAX_KJ, "max_route_kJ": round(max_route, 3),
@@ -305,67 +310,55 @@ def build_cell(ab, n, abl, p4=None):
         "max_route_err_kJ": max_route_err,
         "leg_counts": replay_leg_counts,
         "branch_kJ": replay_branch_kj,
+        "min_clearance_margin_m": None if min_margin == float("inf") else min_margin,
+        "all_feasible": all_feasible,
+        "ub_max_route_kJ": float(entry.get("ub_max_route_kJ", max_route)),
     }
-    if p4 and cell in p4:
-        diag["p4_leg_counts"] = p4[cell].get("leg_counts")
-        diag["p4_branch_kJ"] = {
-            b: p4[cell].get(f"flight_{b}_kJ") for b in BRANCHES}
     return payload, diag
 
 
-def print_verification(diags, abl, p4=None):
-    print("\nVerification (M4 routes replayed by the online visibility/height oracle)")
-    header = (f"{'cell':<8} {'routes':>6} {'ub_kJ':>9} {'lb_kJ':>9} {'gap%':>6} "
-              f"{'max_route':>9} {'sum_routes':>10} {'replay':>9} "
-              f"{'d/o/b legs':>12} {'branch_check':>12}")
-    print(header)
-    print("-" * len(header))
-    for cell in sorted(diags):
-        d = diags[cell]
-        lc = d["leg_counts"]
-        branch_check = "ok"
-        if p4 and cell in p4:
-            exp = p4[cell].get("leg_counts", {})
-            ok = all(int(lc.get(b, 0)) == int(exp.get(b, -1))
-                     for b in BRANCHES)
-            # branch channel energy check (p4 logs rounded to 1e-3 kJ)
-            for b in BRANCHES:
-                ref = p4[cell].get(f"flight_{b}_kJ")
-                if ref is not None and abs(d["branch_kJ"][b] - float(ref)) > 0.01:
-                    ok = False
-            branch_check = "ok" if ok else "MISMATCH"
-            if not ok:
-                raise AssertionError(
-                    f"{cell}: branch composition/energy disagrees with p4 log: "
-                    f"legs {lc} vs {exp}; branch_kJ {d['branch_kJ']} vs {d['p4_branch_kJ']}")
-        print(f"{cell:<8} {d['routes_n']:>6} {d['ub_kJ']:>9.2f} {d['lb_kJ']:>9.2f} "
-              f"{d['gap_pct']:>6.2f} {d['max_route_kJ']:>9.3f} "
-              f"{d['sum_route_kJ']:>10.3f} {d['replay_sum_kJ']:>9.3f} "
-              f"{lc['direct']:>3}/{lc['overtop']:>3}/{lc['bypass']:>3} "
-              f"{branch_check:>12}")
-        assert d["routes_n"] == d["routes_expected"], (
-            f"{cell}: route count {d['routes_n']} != routes_M4 {d['routes_expected']}")
-        m4 = abl[cell]["arms"]["M4"]
-        assert abs(d["ub_kJ"] - float(m4["ub_kJ"])) < 1e-9, f"{cell}: UB mismatch"
-        assert abs(d["gap_pct"] - float(m4["gap_pct"])) < 1e-9, f"{cell}: gap mismatch"
-        assert d["max_route_kJ"] <= E_MAX_KJ + 1e-6, (
-            f"{cell}: route exceeds {E_MAX_KJ} kJ: {d['max_route_kJ']}")
-        assert d["max_route_err_kJ"] <= 0.02, (
-            f"{cell}: replay vs certified route cost residual "
-            f"{d['max_route_err_kJ']:.3f} kJ too large")
-        assert abs(d["sum_route_kJ"] - d["ub_kJ"]) <= 0.1, (
-            f"{cell}: sum of route costs {d['sum_route_kJ']:.3f} vs UB {d['ub_kJ']:.3f}")
-        assert abs(d["replay_sum_kJ"] - d["ub_kJ"]) <= 0.1, (
-            f"{cell}: replay sum {d['replay_sum_kJ']:.3f} vs UB {d['ub_kJ']:.3f}")
+def verify_cell(cell, d, certs):
+    entry = certs["instances"][cell]
+    lc = d["leg_counts"]
+    assert d["routes_n"] == d["routes_expected"], (
+        f"{cell}: route count {d['routes_n']} != certified {d['routes_expected']}")
+    assert entry.get("ub_capacity_ok", True), f"{cell}: certified capacity gate failed"
+    assert entry.get("ub_trajectories_feasible", True), f"{cell}: certified trajectory gate failed"
+    assert entry.get("ub_battery_ok", True), f"{cell}: certified battery gate failed"
+    assert d["all_feasible"], f"{cell}: replayed trajectory infeasible"
+    assert abs(d["ub_kJ"] - float(entry["ub_kJ"])) < 1e-6, f"{cell}: UB mismatch"
+    assert abs(d["lb_kJ"] - float(entry["lb_kJ"])) < 1e-6, f"{cell}: LB mismatch"
+    assert abs(d["gap_pct"] - float(entry["gap_pct"])) < 1e-6, f"{cell}: gap mismatch"
+    gap_check = 100.0 * (d["ub_kJ"] - d["lb_kJ"]) / d["ub_kJ"]
+    assert abs(gap_check - d["gap_pct"]) < 1e-4, f"{cell}: gap arithmetic mismatch"
+    assert d["max_route_kJ"] <= E_MAX_KJ + 1e-6, (
+        f"{cell}: route exceeds {E_MAX_KJ} kJ: {d['max_route_kJ']}")
+    assert abs(d["max_route_kJ"] - d["ub_max_route_kJ"]) <= 0.01, (
+        f"{cell}: replay max route {d['max_route_kJ']:.3f} vs certified "
+        f"{d['ub_max_route_kJ']:.3f}")
+    assert abs(d["replay_sum_kJ"] - d["ub_kJ"]) <= 0.01, (
+        f"{cell}: replay sum {d['replay_sum_kJ']:.3f} vs UB {d['ub_kJ']:.3f}")
+    print(f"{cell:<8} {d['routes_n']:>6} {d['ub_kJ']:>9.2f} {d['lb_kJ']:>9.2f} "
+          f"{d['gap_pct']:>6.2f} {d['max_route_kJ']:>9.3f} "
+          f"{d['sum_route_kJ']:>10.3f} {d['replay_sum_kJ']:>9.3f} "
+          f"{lc['direct']:>3}/{lc['overtop']:>3}/{lc['bypass']:>3}", flush=True)
+
+
+def _build_job(args):
+    ab, n = args
+    certs = load_json(CERT_PATH)
+    payload, diag = build_cell(ab, n, certs)
+    return f"{ab}_{n}", payload, diag
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", default="", help="comma-separated cells, e.g. sg_60,sz_90")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="parallel cell workers (default 1; use 3-4 for a full rebuild)")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    abl = load_json(ABL_PATH)
-    p4 = load_json(P4_PATH) if P4_PATH.exists() else None
+    certs = load_json(CERT_PATH)
     todo = []
     for ab in CITIES:
         for n in SCALES:
@@ -373,38 +366,52 @@ def main():
             if not args.cells or cell in args.cells.split(","):
                 todo.append((ab, n))
     facts, diags = {}, {}
-    for ab, n in todo:
-        cell = f"{ab}_{n}"
-        print(f"[build] {cell} ...", flush=True)
-        payload, diag = build_cell(ab, n, abl, p4)
+    if args.jobs > 1 and len(todo) > 1:
+        with ProcessPoolExecutor(max_workers=args.jobs) as ex:
+            futs = [ex.submit(_build_job, t) for t in todo]
+            for fut in as_completed(futs):
+                cell, payload, diag = fut.result()
+                print(f"[done] {cell}", flush=True)
+                facts[cell] = payload
+                diags[cell] = diag
+    else:
+        for ab, n in todo:
+            cell, payload, diag = _build_job((ab, n))
+            print(f"[done] {cell}", flush=True)
+            facts[cell] = payload
+            diags[cell] = diag
+
+    facts_out = {}
+    for cell in sorted(diags):
+        payload = facts[cell]
         out = OUT_DIR / f"{cell}.json"
         with open(out, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-        facts[cell] = {
+        facts_out[cell] = {
             "city": payload["city_label"],
-            "n": n,
+            "n": payload["n"],
             "K": payload["fleet"]["K"],
             "routes": payload["fleet"]["routes"],
             "ub_kJ": payload["certificate"]["ub_kJ"],
             "lb_kJ": payload["certificate"]["lb_kJ"],
             "gap_pct": payload["certificate"]["gap_pct"],
+            "status": payload["certificate"]["status"],
             "max_route_kJ": payload["battery"]["max_route_kJ"],
             "max_util_pct": payload["battery"]["max_util_pct"],
             "buildings": payload["n_buildings"],
             "skybridges": payload["n_skybridges"],
         }
-        diags[cell] = diag
-        print(f"        -> {out.name}  buildings={facts[cell]['buildings']} "
-              f"routes={len(payload['routes'])}  max={payload['battery']['max_route_kJ']} kJ",
-              flush=True)
     facts_path = OUT_DIR / "facts.json"
-    if args.cells and facts_path.exists():
-        old = load_json(facts_path)
-        old.update(facts)
-        facts = old
+    old = load_json(facts_path) if args.cells and facts_path.exists() else {}
+    old.update(facts_out)
+    facts_out = {k: old[k] for k in sorted(old)}
     with open(facts_path, "w", encoding="utf-8") as f:
-        json.dump(facts, f, ensure_ascii=False, indent=2)
-    print_verification(diags, abl, p4)
+        json.dump(facts_out, f, ensure_ascii=False, indent=2)
+    print("\nVerification (online certificates replayed by the height-layer oracle)")
+    print(f"{'cell':<8} {'routes':>6} {'ub_kJ':>9} {'lb_kJ':>9} {'gap%':>6} "
+          f"{'max_route':>9} {'sum_routes':>10} {'replay':>9} {'d/o/b legs':>12}")
+    for cell in sorted(diags):
+        verify_cell(cell, diags[cell], certs)
     print("[done]", facts_path)
 
 

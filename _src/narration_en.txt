@@ -1,18 +1,18 @@
 [0-9]
 Planar routing treats the shortest path as energy-optimal. Aero-GCS tests that assumption in three-dimensional urban airspace.
 [9-18]
-Arc energy is generated online by the height-layered continuous-height oracle: BEMT aerodynamics, exact PAVA height profiles, and explicit building clearance, so every climb and detour is priced.
+Each arc energy is synthesized online by the height-layer continuous-height oracle: BEMT physics, continuous profiles and explicit clearance, with no stored trajectory table.
 [18-26]
-Branch-and-price certifies each plan with an anytime lower bound; a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
+A lazy dual-channel design separates exact trajectory costs from admissible global lower bounds, preserving validity under every update.
 [26-36]
-Across nine benchmark cells in the seed-42 campaign, the mean certified gap falls from 5.81 to 4.57 percent, with zero degradations; three-seed replication confirms the ranking.
+Across nine cells, planar plans underestimate 3D execution by 1.53 to 2.17 times; 13 of 72 sorties breach the 360-kilojoule ceiling.
 [36-48]
-On Marina Bay, the planar estimate is 172.3 kilojoules. Under 3D replay, the same sortie executes at 229.5, 1.33 times higher.
+One Marina Bay sortie: planar estimate 172.3 kilojoules; current height-layer replay 228.1, 1.32 times higher.
 [48-60]
-Hover is nearly unchanged; the gap is in flight energy. Re-sequencing the same customers under 3D physics cuts executed energy by 7 percent, from 229.5 to 212.9 kilojoules.
+Hover energy is nearly unchanged. Re-sequencing the same eleven customers under height-layer physics cuts executed energy by 6.9 percent, to 212.3 kilojoules.
 [60-69]
-Across all nine instances, planar plans underestimate mission energy by 1.28 to 1.82 times; 11.1 percent breach the 360-kilojoule ceiling, while certified plans save 12.5 to 32.3 percent.
+At 60 nodes, 3D replay is 1.70 times the planar estimate in Singapore, 1.84 in Shenzhen and 2.17 in Shanghai.
 [69-79]
-Payload and vertical offset are monotone penalties: at full weight, mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres.
+Gaps 3.59 to 6.07 percent, mean 4.93. Lower bounds 912.75 to 1894.13.
 [79-88]
-Every plan ships with a valid lower bound. The question is not 2D or 3D, but how deeply a city hides its height.
+Each UB is a feasible dispatch; each LB bounds every continuous trajectory. Every result is an open interval: certified, not closed.

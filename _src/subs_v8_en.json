@@ -11,107 +11,92 @@
  },
  {
   "a": 9000,
-  "b": 13448,
-  "t": "Arc energy is generated online by the height-layered continuous-height oracle: BEMT aerodynamics,"
+  "b": 13843,
+  "t": "Each arc energy is synthesized online by the height-layer continuous-height oracle: BEMT physics,"
  },
  {
-  "a": 13498,
-  "b": 16249,
-  "t": "exact PAVA height profiles, and explicit building clearance,"
- },
- {
-  "a": 16299,
-  "b": 17850,
-  "t": "so every climb and detour is priced."
+  "a": 13893,
+  "b": 17637,
+  "t": "continuous profiles and explicit clearance, with no stored trajectory table."
  },
  {
   "a": 18000,
-  "b": 21177,
-  "t": "Branch-and-price certifies each plan with an anytime lower bound;"
+  "b": 23142,
+  "t": "A lazy dual-channel design separates exact trajectory costs from admissible global lower bounds,"
  },
  {
-  "a": 21227,
-  "b": 25234,
-  "t": "a dual-channel oracle keeps exact trajectory costs separate from admissible bounds."
+  "a": 23192,
+  "b": 25231,
+  "t": "preserving validity under every update."
  },
  {
   "a": 25600,
-  "b": 28527,
-  "t": "Across nine benchmark cells in the seed-42 campaign,"
+  "b": 27200,
+  "t": "Across nine cells,"
  },
  {
-  "a": 28577,
-  "b": 31673,
-  "t": "the mean certified gap falls from 5.81 to 4.57 percent,"
+  "a": 27250,
+  "b": 31843,
+  "t": "planar plans underestimate 3D execution by 1.53 to 2.17 times;"
  },
  {
-  "a": 31723,
-  "b": 35450,
-  "t": "with zero degradations; three-seed replication confirms the ranking."
+  "a": 31893,
+  "b": 35231,
+  "t": "13 of 72 sorties breach the 360-kilojoule ceiling."
  },
  {
   "a": 35600,
-  "b": 42299,
-  "t": "On Marina Bay, the planar estimate is 172.3 kilojoules. Under 3D replay,"
+  "b": 41173,
+  "t": "One Marina Bay sortie: planar estimate 172.3 kilojoules;"
  },
  {
-  "a": 42349,
-  "b": 47230,
-  "t": "the same sortie executes at 229.5, 1.33 times higher."
+  "a": 41223,
+  "b": 46448,
+  "t": "current height-layer replay 228.1, 1.32 times higher."
  },
  {
   "a": 47600,
-  "b": 51363,
-  "t": "Hover is nearly unchanged; the gap is in flight energy."
+  "b": 50075,
+  "t": "Hover energy is nearly unchanged."
  },
  {
-  "a": 51413,
-  "b": 57160,
-  "t": "Re-sequencing the same customers under 3D physics cuts executed energy by 7 percent,"
+  "a": 50125,
+  "b": 55452,
+  "t": "Re-sequencing the same eleven customers under height-layer physics cuts"
  },
  {
-  "a": 57210,
-  "b": 59231,
-  "t": "from 229.5 to 212.9 kilojoules."
+  "a": 55502,
+  "b": 57827,
+  "t": "executed energy by 6.9 percent,"
+ },
+ {
+  "a": 57877,
+  "b": 59227,
+  "t": "to 212.3 kilojoules."
  },
  {
   "a": 59600,
-  "b": 61200,
-  "t": "Across all nine instances,"
+  "b": 65196,
+  "t": "At 60 nodes, 3D replay is 1.70 times the planar estimate in Singapore,"
  },
  {
-  "a": 61250,
-  "b": 64328,
-  "t": "planar plans underestimate mission energy by 1.28 to 1.82 times;"
- },
- {
-  "a": 64378,
-  "b": 66591,
-  "t": "11.1 percent breach the 360-kilojoule ceiling,"
- },
- {
-  "a": 66641,
-  "b": 68450,
-  "t": "while certified plans save 12.5 to 32.3 percent."
+  "a": 65246,
+  "b": 68234,
+  "t": "1.84 in Shenzhen and 2.17 in Shanghai."
  },
  {
   "a": 68600,
-  "b": 72560,
-  "t": "Payload and vertical offset are monotone penalties: at full weight,"
- },
- {
-  "a": 72610,
-  "b": 78234,
-  "t": "mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres."
+  "b": 78235,
+  "t": "Gaps 3.59 to 6.07 percent, mean 4.93. Lower bounds 912.75 to 1894.13."
  },
  {
   "a": 78600,
-  "b": 83831,
-  "t": "Every plan ships with a valid lower bound. The question is not 2D or 3D,"
+  "b": 83541,
+  "t": "Each UB is a feasible dispatch; each LB bounds every continuous trajectory."
  },
  {
-  "a": 83881,
-  "b": 86664,
-  "t": "but how deeply a city hides its height."
+  "a": 83591,
+  "b": 87230,
+  "t": "Every result is an open interval: certified, not closed."
  }
 ]

@@ -7,85 +7,73 @@ Planar routing treats the shortest path as energy-optimal.
 Aero-GCS tests that assumption in three-dimensional urban airspace.
 
 3
-00:00:09,000 --> 00:00:13,448
-Arc energy is generated online by the height-layered continuous-height oracle: BEMT aerodynamics,
+00:00:09,000 --> 00:00:13,843
+Each arc energy is synthesized online by the height-layer continuous-height oracle: BEMT physics,
 
 4
-00:00:13,498 --> 00:00:16,249
-exact PAVA height profiles, and explicit building clearance,
+00:00:13,893 --> 00:00:17,637
+continuous profiles and explicit clearance, with no stored trajectory table.
 
 5
-00:00:16,299 --> 00:00:17,850
-so every climb and detour is priced.
+00:00:18,000 --> 00:00:23,142
+A lazy dual-channel design separates exact trajectory costs from admissible global lower bounds,
 
 6
-00:00:18,000 --> 00:00:21,177
-Branch-and-price certifies each plan with an anytime lower bound;
+00:00:23,192 --> 00:00:25,231
+preserving validity under every update.
 
 7
-00:00:21,227 --> 00:00:25,234
-a dual-channel oracle keeps exact trajectory costs separate from admissible bounds.
+00:00:25,600 --> 00:00:27,200
+Across nine cells,
 
 8
-00:00:25,600 --> 00:00:28,527
-Across nine benchmark cells in the seed-42 campaign,
+00:00:27,250 --> 00:00:31,843
+planar plans underestimate 3D execution by 1.53 to 2.17 times;
 
 9
-00:00:28,577 --> 00:00:31,673
-the mean certified gap falls from 5.81 to 4.57 percent,
+00:00:31,893 --> 00:00:35,231
+13 of 72 sorties breach the 360-kilojoule ceiling.
 
 10
-00:00:31,723 --> 00:00:35,450
-with zero degradations; three-seed replication confirms the ranking.
+00:00:35,600 --> 00:00:41,173
+One Marina Bay sortie: planar estimate 172.3 kilojoules;
 
 11
-00:00:35,600 --> 00:00:42,299
-On Marina Bay, the planar estimate is 172.3 kilojoules. Under 3D replay,
+00:00:41,223 --> 00:00:46,448
+current height-layer replay 228.1, 1.32 times higher.
 
 12
-00:00:42,349 --> 00:00:47,230
-the same sortie executes at 229.5, 1.33 times higher.
+00:00:47,600 --> 00:00:50,075
+Hover energy is nearly unchanged.
 
 13
-00:00:47,600 --> 00:00:51,363
-Hover is nearly unchanged; the gap is in flight energy.
+00:00:50,125 --> 00:00:55,452
+Re-sequencing the same eleven customers under height-layer physics cuts
 
 14
-00:00:51,413 --> 00:00:57,160
-Re-sequencing the same customers under 3D physics cuts executed energy by 7 percent,
+00:00:55,502 --> 00:00:57,827
+executed energy by 6.9 percent,
 
 15
-00:00:57,210 --> 00:00:59,231
-from 229.5 to 212.9 kilojoules.
+00:00:57,877 --> 00:00:59,227
+to 212.3 kilojoules.
 
 16
-00:00:59,600 --> 00:01:01,200
-Across all nine instances,
+00:00:59,600 --> 00:01:05,196
+At 60 nodes, 3D replay is 1.70 times the planar estimate in Singapore,
 
 17
-00:01:01,250 --> 00:01:04,328
-planar plans underestimate mission energy by 1.28 to 1.82 times;
+00:01:05,246 --> 00:01:08,234
+1.84 in Shenzhen and 2.17 in Shanghai.
 
 18
-00:01:04,378 --> 00:01:06,591
-11.1 percent breach the 360-kilojoule ceiling,
+00:01:08,600 --> 00:01:18,235
+Gaps 3.59 to 6.07 percent, mean 4.93. Lower bounds 912.75 to 1894.13.
 
 19
-00:01:06,641 --> 00:01:08,450
-while certified plans save 12.5 to 32.3 percent.
+00:01:18,600 --> 00:01:23,541
+Each UB is a feasible dispatch; each LB bounds every continuous trajectory.
 
 20
-00:01:08,600 --> 00:01:12,560
-Payload and vertical offset are monotone penalties: at full weight,
-
-21
-00:01:12,610 --> 00:01:18,234
-mean arc energy rises from about 15 kilojoules at ten metres to 45 at one hundred twenty metres.
-
-22
-00:01:18,600 --> 00:01:23,831
-Every plan ships with a valid lower bound. The question is not 2D or 3D,
-
-23
-00:01:23,881 --> 00:01:26,664
-but how deeply a city hides its height.
+00:01:23,591 --> 00:01:27,230
+Every result is an open interval: certified, not closed.
